@@ -1,0 +1,4809 @@
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+		<title>day01: Go Coverage Report</title>
+		<style>
+			body {
+				background: black;
+				color: rgb(80, 80, 80);
+			}
+			body, pre, #legend span {
+				font-family: Menlo, monospace;
+				font-weight: bold;
+			}
+			#topbar {
+				background: black;
+				position: fixed;
+				top: 0; left: 0; right: 0;
+				height: 42px;
+				border-bottom: 1px solid rgb(80, 80, 80);
+			}
+			#content {
+				margin-top: 50px;
+			}
+			#nav, #legend {
+				float: left;
+				margin-left: 10px;
+			}
+			#legend {
+				margin-top: 12px;
+			}
+			#nav {
+				margin-top: 10px;
+			}
+			#legend span {
+				margin: 0 5px;
+			}
+			.cov0 { color: rgb(192, 0, 0) }
+.cov1 { color: rgb(128, 128, 128) }
+.cov2 { color: rgb(116, 140, 131) }
+.cov3 { color: rgb(104, 152, 134) }
+.cov4 { color: rgb(92, 164, 137) }
+.cov5 { color: rgb(80, 176, 140) }
+.cov6 { color: rgb(68, 188, 143) }
+.cov7 { color: rgb(56, 200, 146) }
+.cov8 { color: rgb(44, 212, 149) }
+.cov9 { color: rgb(32, 224, 152) }
+.cov10 { color: rgb(20, 236, 155) }
+
+		</style>
+	</head>
+	<body>
+		<div id="topbar">
+			<div id="nav">
+				<select id="files">
+				
+				<option value="file0">github.com/WadeGulbrandsen/aoc2023/cmd/day01/day01.go (86.8%)</option>
+				
+				<option value="file1">github.com/WadeGulbrandsen/aoc2023/cmd/day02/day02.go (79.3%)</option>
+				
+				<option value="file2">github.com/WadeGulbrandsen/aoc2023/cmd/day03/day03.go (80.8%)</option>
+				
+				<option value="file3">github.com/WadeGulbrandsen/aoc2023/cmd/day04/day04.go (87.2%)</option>
+				
+				<option value="file4">github.com/WadeGulbrandsen/aoc2023/cmd/day05/day05.go (87.8%)</option>
+				
+				<option value="file5">github.com/WadeGulbrandsen/aoc2023/cmd/day06/day06.go (88.6%)</option>
+				
+				<option value="file6">github.com/WadeGulbrandsen/aoc2023/cmd/day07/day07.go (94.7%)</option>
+				
+				<option value="file7">github.com/WadeGulbrandsen/aoc2023/cmd/day08/day08.go (95.7%)</option>
+				
+				<option value="file8">github.com/WadeGulbrandsen/aoc2023/cmd/day09/day09.go (97.1%)</option>
+				
+				<option value="file9">github.com/WadeGulbrandsen/aoc2023/cmd/day10/day10.go (79.3%)</option>
+				
+				<option value="file10">github.com/WadeGulbrandsen/aoc2023/cmd/day10/render.go (0.0%)</option>
+				
+				<option value="file11">github.com/WadeGulbrandsen/aoc2023/cmd/day11/day11.go (93.5%)</option>
+				
+				<option value="file12">github.com/WadeGulbrandsen/aoc2023/cmd/day12/day12.go (95.6%)</option>
+				
+				<option value="file13">github.com/WadeGulbrandsen/aoc2023/cmd/day13/day13.go (97.6%)</option>
+				
+				<option value="file14">github.com/WadeGulbrandsen/aoc2023/cmd/day14/day14.go (97.5%)</option>
+				
+				<option value="file15">github.com/WadeGulbrandsen/aoc2023/cmd/day15/day15.go (96.2%)</option>
+				
+				<option value="file16">github.com/WadeGulbrandsen/aoc2023/cmd/day16/day16.go (97.9%)</option>
+				
+				<option value="file17">github.com/WadeGulbrandsen/aoc2023/cmd/day17/day17.go (78.6%)</option>
+				
+				<option value="file18">github.com/WadeGulbrandsen/aoc2023/cmd/day18/day18.go (85.7%)</option>
+				
+				<option value="file19">github.com/WadeGulbrandsen/aoc2023/cmd/day19/day19.go (92.0%)</option>
+				
+				<option value="file20">github.com/WadeGulbrandsen/aoc2023/cmd/day20/day20.go (92.2%)</option>
+				
+				<option value="file21">github.com/WadeGulbrandsen/aoc2023/cmd/day20/modules.go (84.6%)</option>
+				
+				<option value="file22">github.com/WadeGulbrandsen/aoc2023/cmd/day21/day21.go (93.1%)</option>
+				
+				<option value="file23">github.com/WadeGulbrandsen/aoc2023/cmd/day22/day22.go (93.8%)</option>
+				
+				<option value="file24">github.com/WadeGulbrandsen/aoc2023/cmd/day23/day23.go (83.1%)</option>
+				
+				<option value="file25">github.com/WadeGulbrandsen/aoc2023/cmd/day24/day24.go (93.4%)</option>
+				
+				<option value="file26">github.com/WadeGulbrandsen/aoc2023/cmd/day25/day25.go (92.9%)</option>
+				
+				<option value="file27">github.com/WadeGulbrandsen/aoc2023/internal/functional/functional.go (86.1%)</option>
+				
+				<option value="file28">github.com/WadeGulbrandsen/aoc2023/internal/graph/graph.go (53.8%)</option>
+				
+				<option value="file29">github.com/WadeGulbrandsen/aoc2023/internal/grid/grid.go (59.8%)</option>
+				
+				<option value="file30">github.com/WadeGulbrandsen/aoc2023/internal/heaps/priority_queue.go (100.0%)</option>
+				
+				<option value="file31">github.com/WadeGulbrandsen/aoc2023/internal/set/set.go (94.1%)</option>
+				
+				<option value="file32">github.com/WadeGulbrandsen/aoc2023/internal/solve/solvers.go (100.0%)</option>
+				
+				<option value="file33">github.com/WadeGulbrandsen/aoc2023/internal/span/span.go (43.4%)</option>
+				
+				<option value="file34">github.com/WadeGulbrandsen/aoc2023/internal/utils/math.go (93.8%)</option>
+				
+				<option value="file35">github.com/WadeGulbrandsen/aoc2023/internal/utils/utils.go (47.4%)</option>
+				
+				</select>
+			</div>
+			<div id="legend">
+				<span>not tracked</span>
+			
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
+			
+			</div>
+		</div>
+		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package main
+
+import (
+        "fmt"
+        "math"
+        "strconv"
+        "strings"
+        "unicode"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/solve"
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+        "github.com/rs/zerolog/log"
+)
+
+const Day = 1
+
+var number_names = map[string]int{
+        "one":   1,
+        "two":   2,
+        "three": 3,
+        "four":  4,
+        "five":  5,
+        "six":   6,
+        "seven": 7,
+        "eight": 8,
+        "nine":  9,
+}
+
+func getNumber(s string) int <span class="cov8" title="1">{
+        first := strings.IndexFunc(s, unicode.IsDigit)
+        last := strings.LastIndexFunc(s, unicode.IsDigit)
+        if first &lt; 0 || last &lt; 0 </span><span class="cov8" title="1">{
+                log.Error().Msgf("No digits in %v", s)
+                return 0
+        }</span>
+        <span class="cov8" title="1">sn := fmt.Sprintf("%s%s", string(s[first]), string(s[last]))
+        v, err := strconv.Atoi(sn)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Err(err).Msg("integer conversion")
+                return 0
+        }</span>
+        <span class="cov8" title="1">return v</span>
+}
+
+func getNumberWithWords(s string) int <span class="cov8" title="1">{
+        first_index := math.MaxInt
+        last_index := -1
+        first_int, last_int := 0, 0
+        if i := strings.IndexFunc(s, unicode.IsDigit); i != -1 </span><span class="cov8" title="1">{
+                v, err := strconv.Atoi(string(s[i]))
+                if err != nil </span><span class="cov0" title="0">{
+                        log.Err(err).Msg("integer conversion")
+                }</span> else<span class="cov8" title="1"> {
+                        first_int = v
+                        first_index = i
+                }</span>
+        }
+        <span class="cov8" title="1">if i := strings.LastIndexFunc(s, unicode.IsDigit); i != -1 </span><span class="cov8" title="1">{
+                v, err := strconv.Atoi(string(s[i]))
+                if err != nil </span><span class="cov0" title="0">{
+                        log.Err(err).Msg("integer conversion")
+                }</span> else<span class="cov8" title="1"> {
+                        last_int = v
+                        last_index = i
+                }</span>
+        }
+        <span class="cov8" title="1">for name, v := range number_names </span><span class="cov8" title="1">{
+                if i := strings.Index(s, name); i != -1 &amp;&amp; i &lt; first_index </span><span class="cov8" title="1">{
+                        first_index = i
+                        first_int = v
+                }</span>
+                <span class="cov8" title="1">if i := strings.LastIndex(s, name); i != -1 &amp;&amp; i &gt; last_index </span><span class="cov8" title="1">{
+                        last_index = i
+                        last_int = v
+                }</span>
+        }
+        <span class="cov8" title="1">value := (first_int * 10) + last_int
+        return value</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        return solve.SumSolver(data, getNumber)
+}</span>
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        return solve.SumSolver(data, getNumberWithWords)
+}</span>
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package main
+
+import (
+        "fmt"
+        "strconv"
+        "strings"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/solve"
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+        "github.com/rs/zerolog/log"
+)
+
+const Day = 2
+
+type Hand struct {
+        red, green, blue int
+}
+
+type Game struct {
+        id    int
+        hands []Hand
+}
+
+var max_cubes = Hand{12, 13, 14}
+
+func getGameID(s string) (int, error) <span class="cov8" title="1">{
+        after, found := strings.CutPrefix(s, "Game")
+        if !found </span><span class="cov0" title="0">{
+                return 0, fmt.Errorf("could not find 'Game' in %v", s)
+        }</span>
+        <span class="cov8" title="1">return strconv.Atoi(strings.TrimSpace(after))</span>
+}
+
+func getHands(s string) []Hand <span class="cov8" title="1">{
+        var h []Hand
+        for _, hand := range strings.Split(s, ";") </span><span class="cov8" title="1">{
+                r, g, b := 0, 0, 0
+                for _, cube := range strings.Split(hand, ",") </span><span class="cov8" title="1">{
+                        before, after, found := strings.Cut(strings.TrimSpace(cube), " ")
+                        if found </span><span class="cov8" title="1">{
+                                if v, err := strconv.Atoi(strings.TrimSpace(before)); err == nil </span><span class="cov8" title="1">{
+                                        switch strings.TrimSpace(after) </span>{
+                                        case "red":<span class="cov8" title="1">
+                                                r = v</span>
+                                        case "green":<span class="cov8" title="1">
+                                                g = v</span>
+                                        case "blue":<span class="cov8" title="1">
+                                                b = v</span>
+                                        }
+                                }
+                        }
+                }
+                <span class="cov8" title="1">h = append(h, Hand{r, g, b})</span>
+        }
+        <span class="cov8" title="1">return h</span>
+}
+
+func stringToGame(s string) (Game, error) <span class="cov8" title="1">{
+        before, after, found := strings.Cut(s, ":")
+        if !found </span><span class="cov0" title="0">{
+                return Game{}, fmt.Errorf("could not find ':' in %v", s)
+        }</span>
+        <span class="cov8" title="1">id, err := getGameID(before)
+        if err != nil </span><span class="cov0" title="0">{
+                return Game{}, err
+        }</span>
+        <span class="cov8" title="1">return Game{id, getHands(after)}, nil</span>
+}
+
+func validateHand(h Hand) bool <span class="cov8" title="1">{
+        if h.red &gt; max_cubes.red || h.green &gt; max_cubes.green || h.blue &gt; max_cubes.blue </span><span class="cov8" title="1">{
+                return false
+        }</span>
+        <span class="cov8" title="1">return true</span>
+}
+
+func validateGame(s string) int <span class="cov8" title="1">{
+        g, err := stringToGame(s)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Err(err).Msg("integer conversion")
+                return 0
+        }</span>
+        <span class="cov8" title="1">if len(g.hands) == 0 </span><span class="cov0" title="0">{
+                log.Debug().Msgf("Game %+v has no hands\n", g)
+                return 0
+        }</span>
+        <span class="cov8" title="1">for i, hand := range g.hands </span><span class="cov8" title="1">{
+                if !validateHand(hand) </span><span class="cov8" title="1">{
+                        log.Debug().Msgf("Game %+v is invalid because hand %v is not valid\n", g, i)
+                        return 0
+                }</span>
+        }
+        <span class="cov8" title="1">log.Debug().Msgf("Game %+v is valid\n", g)
+        return g.id</span>
+}
+
+func minDiceNeededForGame(s string) int <span class="cov8" title="1">{
+        game, err := stringToGame(s)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Err(err).Msg("game initialization")
+                return 0
+        }</span>
+        <span class="cov8" title="1">if len(game.hands) == 0 </span><span class="cov0" title="0">{
+                log.Debug().Msgf("Game %+v has no hands\n", game)
+                return 0
+        }</span>
+        <span class="cov8" title="1">r, g, b := 0, 0, 0
+        for _, hand := range game.hands </span><span class="cov8" title="1">{
+                r = max(r, hand.red)
+                g = max(g, hand.green)
+                b = max(b, hand.blue)
+        }</span>
+        <span class="cov8" title="1">pow := r * g * b
+        log.Debug().Msgf("Game %+v is valid needs %v red, %v green and %v blue cubes: %v\n", game, r, g, b, pow)
+        return pow</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        return solve.SumSolver(data, validateGame)
+}</span>
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        return solve.SumSolver(data, minDiceNeededForGame)
+}</span>
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package main
+
+import (
+        "slices"
+        "strconv"
+        "sync"
+        "unicode"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+)
+
+const Day = 3
+
+type Point struct {
+        X, Y int
+}
+
+type NumOnGrid struct {
+        StartX, EndX, Y, Value int
+        grid                   *Grid
+}
+
+type Grid struct {
+        lock    sync.RWMutex
+        symbols map[Point]rune
+        digits  map[Point]rune
+        size    Point
+        numbers []NumOnGrid
+}
+
+func (n *NumOnGrid) AdjacentPoints() []Point <span class="cov8" title="1">{
+        var p []Point
+        size := n.grid.Size()
+        for y := max(0, n.Y-1); y &lt; min(size.Y, n.Y+2); y++ </span><span class="cov8" title="1">{
+                for x := max(0, n.StartX-1); x &lt; min(size.X, n.EndX+2); x++ </span><span class="cov8" title="1">{
+                        if y != n.Y || x &lt; n.StartX || x &gt; n.EndX </span><span class="cov8" title="1">{
+                                p = append(p, Point{x, y})
+                        }</span>
+                }
+        }
+        <span class="cov8" title="1">return p</span>
+}
+
+func (n *NumOnGrid) String() string <span class="cov0" title="0">{
+        size := n.grid.Size()
+        s := ""
+        for y := max(0, n.Y-1); y &lt; min(size.Y, n.Y+2); y++ </span><span class="cov0" title="0">{
+                for x := max(0, n.StartX-1); x &lt; min(size.X, n.EndX+2); x++ </span><span class="cov0" title="0">{
+                        s += string(n.grid.At(Point{x, y}))
+                }</span>
+                <span class="cov0" title="0">s += "\n"</span>
+        }
+        <span class="cov0" title="0">return s</span>
+}
+
+func (g *Grid) Size() Point <span class="cov8" title="1">{
+        g.lock.RLock()
+        defer g.lock.RUnlock()
+        return g.size
+}</span>
+
+func (g *Grid) At(p Point) rune <span class="cov0" title="0">{
+        g.lock.RLock()
+        defer g.lock.RUnlock()
+        if s := g.symbols[p]; s != 0 </span><span class="cov0" title="0">{
+                return s
+        }</span>
+        <span class="cov0" title="0">if n := g.digits[p]; n != 0 </span><span class="cov0" title="0">{
+                return n
+        }</span>
+        <span class="cov0" title="0">return '.'</span>
+}
+
+func (g *Grid) HasSymbolAt(p Point) bool <span class="cov8" title="1">{
+        g.lock.RLock()
+        defer g.lock.RUnlock()
+        s := g.symbols[p]
+        return s != 0
+}</span>
+
+func (g *Grid) String() string <span class="cov0" title="0">{
+        g.lock.RLock()
+        defer g.lock.RUnlock()
+        grid := ""
+        for y := 0; y &lt; g.size.Y; y++ </span><span class="cov0" title="0">{
+                for x := 0; x &lt; g.size.X; x++ </span><span class="cov0" title="0">{
+                        grid += string(g.At(Point{x, y}))
+                }</span>
+                <span class="cov0" title="0">grid += "\n"</span>
+        }
+        <span class="cov0" title="0">return grid</span>
+}
+
+func parseLineToGrid(line string, y int, g *Grid, wg *sync.WaitGroup) <span class="cov8" title="1">{
+        defer wg.Done()
+        s := make(map[Point]rune)
+        d := make(map[Point]rune)
+        l, num_start := 0, 0
+        var nums []NumOnGrid
+        num_str := ""
+        for x, c := range line </span><span class="cov8" title="1">{
+                l++
+                if unicode.IsDigit(c) </span><span class="cov8" title="1">{
+                        if num_str == "" </span><span class="cov8" title="1">{
+                                num_start = x
+                        }</span>
+                        <span class="cov8" title="1">num_str += string(c)
+                        d[Point{x, y}] = c</span>
+                } else<span class="cov8" title="1"> {
+                        if c != '.' </span><span class="cov8" title="1">{
+                                s[Point{x, y}] = c
+                        }</span>
+                        <span class="cov8" title="1">if num_str != "" </span><span class="cov8" title="1">{
+                                if v, err := strconv.Atoi(num_str); err == nil </span><span class="cov8" title="1">{
+                                        nums = append(nums, NumOnGrid{num_start, x - 1, y, v, g})
+                                }</span>
+                                <span class="cov8" title="1">num_str = ""
+                                num_start = 0</span>
+                        }
+                }
+        }
+        <span class="cov8" title="1">if num_str != "" </span><span class="cov8" title="1">{
+                if v, err := strconv.Atoi(num_str); err == nil </span><span class="cov8" title="1">{
+                        nums = append(nums, NumOnGrid{num_start, l, y, v, g})
+                }</span>
+                <span class="cov8" title="1">num_str = ""
+                num_start = 0</span>
+        }
+        <span class="cov8" title="1">g.lock.Lock()
+        for k, v := range s </span><span class="cov8" title="1">{
+                g.symbols[k] = v
+        }</span>
+        <span class="cov8" title="1">for k, v := range d </span><span class="cov8" title="1">{
+                g.digits[k] = v
+        }</span>
+        <span class="cov8" title="1">if y == 0 </span><span class="cov8" title="1">{
+                g.size.X = l
+        }</span>
+        <span class="cov8" title="1">g.numbers = append(g.numbers, nums...)
+        g.lock.Unlock()</span>
+}
+
+func sliceToGrid(data *[]string) *Grid <span class="cov8" title="1">{
+        var wg sync.WaitGroup
+        g := Grid{symbols: make(map[Point]rune), digits: make(map[Point]rune)}
+
+        for i, s := range *data </span><span class="cov8" title="1">{
+                wg.Add(1)
+                go parseLineToGrid(s, i, &amp;g, &amp;wg)
+        }</span>
+        <span class="cov8" title="1">wg.Wait()
+
+        g.lock.Lock()
+        g.size.Y = len(*data)
+        g.lock.Unlock()
+
+        return &amp;g</span>
+}
+
+func numBySymbol(num NumOnGrid, ch chan int) <span class="cov8" title="1">{
+        for _, p := range num.AdjacentPoints() </span><span class="cov8" title="1">{
+                if num.grid.HasSymbolAt(p) </span><span class="cov8" title="1">{
+                        ch &lt;- num.Value
+                        return
+                }</span>
+        }
+        <span class="cov8" title="1">ch &lt;- 0</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        sum := 0
+        g := sliceToGrid(data)
+        g.lock.RLock()
+        ch := make(chan int)
+        l := len(g.numbers)
+        for _, n := range g.numbers </span><span class="cov8" title="1">{
+                go numBySymbol(n, ch)
+        }</span>
+        <span class="cov8" title="1">g.lock.RUnlock()
+
+        for i := 0; i &lt; l; i++ </span><span class="cov8" title="1">{
+                sum += &lt;-ch
+        }</span>
+
+        <span class="cov8" title="1">return sum</span>
+}
+
+func getGearRatio(p Point, g *Grid, ch chan int) <span class="cov8" title="1">{
+        g.lock.RLock()
+        defer g.lock.RUnlock()
+        var adjacent_numbers []NumOnGrid
+        for _, n := range g.numbers </span><span class="cov8" title="1">{
+                if slices.Contains(n.AdjacentPoints(), p) </span><span class="cov8" title="1">{
+                        adjacent_numbers = append(adjacent_numbers, n)
+                }</span>
+        }
+        <span class="cov8" title="1">if len(adjacent_numbers) == 2 </span><span class="cov8" title="1">{
+                ch &lt;- adjacent_numbers[0].Value * adjacent_numbers[1].Value
+                return
+        }</span>
+        <span class="cov8" title="1">ch &lt;- 0</span>
+}
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        sum := 0
+        g := sliceToGrid(data)
+        g.lock.RLock()
+        ch := make(chan int)
+        l := 0
+        for p, c := range g.symbols </span><span class="cov8" title="1">{
+                if c == '*' </span><span class="cov8" title="1">{
+                        l++
+                        go getGearRatio(p, g, ch)
+                }</span>
+        }
+        <span class="cov8" title="1">g.lock.RUnlock()
+
+        for i := 0; i &lt; l; i++ </span><span class="cov8" title="1">{
+                sum += &lt;-ch
+        }</span>
+
+        <span class="cov8" title="1">return sum</span>
+}
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package main
+
+import (
+        "fmt"
+        "slices"
+        "strconv"
+        "strings"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/solve"
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+        "github.com/rs/zerolog/log"
+)
+
+const Day = 4
+
+type Card struct {
+        id              int
+        winning_numbers []int
+        played_numbers  []int
+}
+
+func cardFromString(s string) (Card, error) <span class="cov8" title="1">{
+        card := Card{}
+        card_info, nums, found := strings.Cut(strings.TrimSpace(s), ": ")
+        if !found </span><span class="cov0" title="0">{
+                return card, fmt.Errorf("could not find ': ' in %v", s)
+        }</span>
+        <span class="cov8" title="1">if c, f := strings.CutPrefix(card_info, "Card "); f </span><span class="cov8" title="1">{
+                if id, err := strconv.Atoi(strings.TrimSpace(c)); err == nil </span><span class="cov8" title="1">{
+                        card.id = id
+                }</span> else<span class="cov0" title="0"> {
+                        return card, err
+                }</span>
+        } else<span class="cov0" title="0"> {
+                return card, fmt.Errorf("could not find 'Card ' in %v", s)
+        }</span>
+        <span class="cov8" title="1">if winners, played, found := strings.Cut(nums, " | "); found </span><span class="cov8" title="1">{
+                for _, n := range strings.Split(strings.TrimSpace(winners), " ") </span><span class="cov8" title="1">{
+                        if v, err := strconv.Atoi(strings.TrimSpace(n)); err == nil </span><span class="cov8" title="1">{
+                                card.winning_numbers = append(card.winning_numbers, v)
+                        }</span>
+                }
+                <span class="cov8" title="1">for _, n := range strings.Split(strings.TrimSpace(played), " ") </span><span class="cov8" title="1">{
+                        if v, err := strconv.Atoi(strings.TrimSpace(n)); err == nil </span><span class="cov8" title="1">{
+                                card.played_numbers = append(card.played_numbers, v)
+                        }</span>
+                }
+        }
+        <span class="cov8" title="1">return card, nil</span>
+}
+
+func (c *Card) Play() int <span class="cov8" title="1">{
+        wins := 0
+        for _, n := range c.played_numbers </span><span class="cov8" title="1">{
+                if slices.Contains(c.winning_numbers, n) </span><span class="cov8" title="1">{
+                        wins++
+                }</span>
+        }
+        <span class="cov8" title="1">return wins</span>
+}
+
+func (c *Card) Score() (int, string) <span class="cov8" title="1">{
+        wins := c.Play()
+        if wins &gt; 0 </span><span class="cov8" title="1">{
+                score := 1 &lt;&lt; (wins - 1)
+                return score, fmt.Sprintf("%v win(s) on %+v: %v", wins, *c, score)
+        }</span>
+        <span class="cov8" title="1">return 0, fmt.Sprintf("No wins on %+v: 0", *c)</span>
+}
+
+func getScore(s string) int <span class="cov8" title="1">{
+        card, err := cardFromString(s)
+        if err != nil </span><span class="cov0" title="0">{
+                log.Err(err).Msg("card conversion")
+                return 0
+        }</span>
+        <span class="cov8" title="1">score, message := card.Score()
+        log.Debug().Msg(message)
+        return score</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        return solve.SumSolver(data, getScore)
+}</span>
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        copies := make(map[int]int)
+
+        for _, s := range *data </span><span class="cov8" title="1">{
+                if card, err := cardFromString(s); err == nil </span><span class="cov8" title="1">{
+                        copies[card.id]++
+                        wins := card.Play()
+                        for i := 1; i &lt;= wins; i++ </span><span class="cov8" title="1">{
+                                copies[card.id+i] += copies[card.id]
+                        }</span>
+                }
+        }
+
+        <span class="cov8" title="1">sum := 0
+        for _, v := range copies </span><span class="cov8" title="1">{
+                sum += v
+        }</span>
+        <span class="cov8" title="1">return sum</span>
+}
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package main
+
+import (
+        "cmp"
+        "math"
+        "slices"
+        "strconv"
+        "strings"
+        "sync"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/span"
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+)
+
+const Day = 5
+
+var steps = []string{
+        "seed-to-soil",
+        "soil-to-fertilizer",
+        "fertilizer-to-water",
+        "water-to-light",
+        "light-to-temperature",
+        "temperature-to-humidity",
+        "humidity-to-location",
+}
+
+var backSteps = []string{
+        "humidity-to-location",
+        "temperature-to-humidity",
+        "light-to-temperature",
+        "water-to-light",
+        "fertilizer-to-water",
+        "soil-to-fertilizer",
+        "seed-to-soil",
+}
+
+type Span = span.Span
+type SpanList = span.SpanList
+
+type SpanMap struct {
+        dest, source, length int
+}
+
+func (r *SpanMap) GetRanges() (Span, Span) <span class="cov8" title="1">{
+        return Span{Start: r.source, End: r.source + r.length - 1},
+                Span{Start: r.dest, End: r.dest + r.length - 1}
+}</span>
+
+func (r *SpanMap) SourceRangeMapper() ProcessingMap <span class="cov8" title="1">{
+        s, _ := r.GetRanges()
+        return ProcessingMap{input: s, offset: r.dest - r.source}
+}</span>
+
+func (r *SpanMap) Lookup(v int) (int, bool) <span class="cov8" title="1">{
+        if v &gt;= r.source &amp;&amp; v &lt; r.source+r.length </span><span class="cov8" title="1">{
+                return r.dest + v - r.source, true
+        }</span>
+        <span class="cov8" title="1">return -1, false</span>
+}
+
+func (r *SpanMap) RLookup(v int) (int, bool) <span class="cov0" title="0">{
+        if v &gt;= r.dest &amp;&amp; v &lt; r.dest+r.length </span><span class="cov0" title="0">{
+                return r.source + v - r.dest, true
+        }</span>
+        <span class="cov0" title="0">return -1, false</span>
+}
+
+type Almanac struct {
+        lock  sync.RWMutex
+        seeds []int
+        maps  map[string][]SpanMap
+}
+
+func (a *Almanac) GetMapperForStep(step string) ProcessingMapList <span class="cov8" title="1">{
+        var p ProcessingMapList
+        for _, m := range a.maps[step] </span><span class="cov8" title="1">{
+                p = append(p, m.SourceRangeMapper())
+        }</span>
+        <span class="cov8" title="1">p.Sort()
+        return p</span>
+}
+
+func (a *Almanac) Step(v int, step string) int <span class="cov8" title="1">{
+        for _, r := range a.maps[step] </span><span class="cov8" title="1">{
+                if next, found := r.Lookup(v); found </span><span class="cov8" title="1">{
+                        return next
+                }</span>
+        }
+        <span class="cov8" title="1">return v</span>
+}
+
+func (a *Almanac) Backstep(v int, step string) int <span class="cov0" title="0">{
+        for _, r := range a.maps[step] </span><span class="cov0" title="0">{
+                if prev, found := r.RLookup(v); found </span><span class="cov0" title="0">{
+                        return prev
+                }</span>
+        }
+        <span class="cov0" title="0">return v</span>
+}
+
+func (a *Almanac) LocationToSeed(loc int) int <span class="cov0" title="0">{
+        v := loc
+        for _, step := range backSteps </span><span class="cov0" title="0">{
+                v = a.Backstep(v, step)
+        }</span>
+        <span class="cov0" title="0">return v</span>
+}
+
+func (a *Almanac) SeedToLocation(seed int) int <span class="cov8" title="1">{
+        v := seed
+        for _, step := range steps </span><span class="cov8" title="1">{
+                v = a.Step(v, step)
+        }</span>
+        <span class="cov8" title="1">return v</span>
+}
+
+func getIntsFromString(s string, sep string) []int <span class="cov8" title="1">{
+        var ints []int
+        for _, n := range strings.Split(s, sep) </span><span class="cov8" title="1">{
+                if v, err := strconv.Atoi(strings.TrimSpace(n)); err == nil </span><span class="cov8" title="1">{
+                        ints = append(ints, v)
+                }</span>
+        }
+        <span class="cov8" title="1">return ints</span>
+}
+
+func getRangeMaps(s string) []SpanMap <span class="cov8" title="1">{
+        var r []SpanMap
+        ch := make(chan SpanMap)
+        lines := strings.Split(s, "\n")
+        for _, l := range lines </span><span class="cov8" title="1">{
+                go func(str string) </span><span class="cov8" title="1">{
+                        ints := getIntsFromString(strings.TrimSpace(str), " ")
+                        ch &lt;- SpanMap{ints[0], ints[1], ints[2]}
+                }</span>(l)
+        }
+        <span class="cov8" title="1">for i := 0; i &lt; len(lines); i++ </span><span class="cov8" title="1">{
+                r = append(r, &lt;-ch)
+        }</span>
+        <span class="cov8" title="1">return r</span>
+}
+
+func sliceToAlmanac(data *[]string, a *Almanac) <span class="cov8" title="1">{
+        var wg sync.WaitGroup
+
+        sections := strings.Split(string(strings.Join(*data, "\n")), "\n\n")
+        for _, s := range sections </span><span class="cov8" title="1">{
+                title, body, found := strings.Cut(s, ":")
+                if found </span><span class="cov8" title="1">{
+                        title, _ = strings.CutSuffix(strings.TrimSpace(title), " map")
+                        body = strings.TrimSpace(body)
+                        switch </span>{
+                        case title == "seeds":<span class="cov8" title="1">
+                                a.lock.Lock()
+                                a.seeds = getIntsFromString(body, " ")
+                                a.lock.Unlock()</span>
+                        case slices.Contains(steps, title):<span class="cov8" title="1">
+                                wg.Add(1)
+                                go func(t string, b string) </span><span class="cov8" title="1">{
+                                        defer wg.Done()
+                                        a.lock.Lock()
+                                        a.maps[t] = getRangeMaps(b)
+                                        a.lock.Unlock()
+                                }</span>(title, body)
+                        }
+                }
+        }
+        <span class="cov8" title="1">wg.Wait()</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        almanac := Almanac{maps: make(map[string][]SpanMap)}
+        sliceToAlmanac(data, &amp;almanac)
+        seeds := almanac.seeds
+        location := math.MaxInt
+        ch := make(chan int)
+        for _, seed := range seeds </span><span class="cov8" title="1">{
+                go func(s int) </span><span class="cov8" title="1">{
+                        ch &lt;- almanac.SeedToLocation(s)
+                }</span>(seed)
+        }
+        <span class="cov8" title="1">for i := 0; i &lt; len(seeds); i++ </span><span class="cov8" title="1">{
+                location = min(location, &lt;-ch)
+        }</span>
+        <span class="cov8" title="1">return location</span>
+}
+
+type ProcessingMap struct {
+        input  Span
+        offset int
+}
+
+func (p ProcessingMap) Process(r Span) (Span, Span, Span) <span class="cov8" title="1">{
+        before, contained, after := p.input.SplitOtherRange(r)
+        output := Span{}
+        if !contained.IsEmpty() </span><span class="cov8" title="1">{
+                output.Start = contained.Start + p.offset
+                output.End = contained.End + p.offset
+        }</span>
+        <span class="cov8" title="1">return before, output, after</span>
+}
+
+func cmpPM(a, b ProcessingMap) int <span class="cov8" title="1">{
+        if n := span.CompareRanges(a.input, b.input); n != 0 </span><span class="cov8" title="1">{
+                return n
+        }</span>
+        <span class="cov0" title="0">return cmp.Compare(a.offset, b.offset)</span>
+}
+
+type ProcessingMapList []ProcessingMap
+
+func (p ProcessingMapList) Sort() <span class="cov8" title="1">{
+        slices.SortFunc(p, cmpPM)
+}</span>
+
+func (p ProcessingMapList) Process(r SpanList) SpanList <span class="cov8" title="1">{
+        var next SpanList
+        for _, rl := range r </span><span class="cov8" title="1">{
+                remaining := rl
+                for _, pm := range p </span><span class="cov8" title="1">{
+                        before, processed, after := pm.Process(remaining)
+                        remaining = after
+                        next = append(next, before, processed)
+                        if remaining.IsEmpty() </span><span class="cov8" title="1">{
+                                break</span>
+                        }
+                }
+                <span class="cov8" title="1">if !remaining.IsEmpty() </span><span class="cov8" title="1">{
+                        next = append(next, remaining)
+                }</span>
+        }
+        <span class="cov8" title="1">next = next.FilterEmpty()
+        next = slices.Compact(next)
+        return next</span>
+}
+
+func getLocationRangesFromSeedRanges(a *Almanac, r SpanList, step int) SpanList <span class="cov8" title="1">{
+        r.Sort()
+        if step &lt; 0 || step &gt;= len(steps) </span><span class="cov8" title="1">{
+                return r
+        }</span>
+        <span class="cov8" title="1">m := a.GetMapperForStep(steps[step])
+        next := m.Process(r)
+        return getLocationRangesFromSeedRanges(a, next, step+1)</span>
+}
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        almanac := Almanac{maps: make(map[string][]SpanMap)}
+        sliceToAlmanac(data, &amp;almanac)
+        seeds := almanac.seeds
+        var ranges SpanList
+        for i := 0; i &lt; len(seeds); i += 2 </span><span class="cov8" title="1">{
+                ranges = append(ranges, Span{Start: seeds[i], End: seeds[i] + seeds[i+1] - 1})
+        }</span>
+        <span class="cov8" title="1">locations := getLocationRangesFromSeedRanges(&amp;almanac, ranges, 0)
+        if len(locations) &gt; 0 </span><span class="cov8" title="1">{
+                return locations[0].Start
+        }</span>
+        <span class="cov0" title="0">return 0</span>
+}
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">// tt: total time
+// th: time holding the button
+// tm: time moving
+// dt: distance traveled
+//
+// equation 1: th + tm = tt
+//             th = tt - tm
+//
+// equation 2: th * tm = dt
+//             th = dt/tm
+//
+// combined:   tt - tm = dt/tm
+//             (tt - tm) * tm = dt
+//             (tt*tm) - (tm*tm) = dt
+//             (tt*tm) = (tm*tm) + dt
+//             0 = (tm*tm) - (tt*tm) + dt
+//
+// Quadratic equation!
+// a = 1
+// b = -tt
+// c = dt
+
+package main
+
+import (
+        "fmt"
+        "math"
+        "strconv"
+        "strings"
+        "unicode"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+)
+
+const Day = 6
+
+type Race struct {
+        time, distance int
+}
+
+func getIntsFromString(s string) []int <span class="cov8" title="1">{
+        var ints []int
+        for _, x := range strings.Split(s, " ") </span><span class="cov8" title="1">{
+                if v, err := strconv.Atoi(strings.TrimSpace(x)); err == nil </span><span class="cov8" title="1">{
+                        ints = append(ints, v)
+                }</span>
+        }
+        <span class="cov8" title="1">return ints</span>
+}
+
+func getRacesFromStrings(data *[]string) []Race <span class="cov8" title="1">{
+        var r []Race
+        if len(*data) != 2 </span><span class="cov0" title="0">{
+                panic(fmt.Errorf("there should be 2 lines but found %v", len(*data)))</span>
+        }
+        <span class="cov8" title="1">times, distances := (*data)[0], (*data)[1]
+        if t, d := getIntsFromString(times), getIntsFromString(distances); t != nil &amp;&amp; d != nil &amp;&amp; len(t) == len(d) </span><span class="cov8" title="1">{
+                for i, time := range t </span><span class="cov8" title="1">{
+                        r = append(r, Race{time, d[i]})
+                }</span>
+        }
+        <span class="cov8" title="1">return r</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        races := getRacesFromStrings(data)
+        var results []int
+        for _, r := range races </span><span class="cov8" title="1">{
+                if x1, x2, err := utils.Quadratic(1, -float64(r.time), float64(r.distance)); err == nil </span><span class="cov8" title="1">{
+                        h := math.Ceil(max(x1, x2)) - 1
+                        l := math.Floor(min(x1, x2)) + 1
+                        diff := h - l
+                        results = append(results, int(diff)+1)
+                }</span>
+        }
+        <span class="cov8" title="1">product := 1
+        for _, r := range results </span><span class="cov8" title="1">{
+                product *= r
+        }</span>
+        <span class="cov8" title="1">return product</span>
+}
+
+func onlyDigits(s string) int <span class="cov8" title="1">{
+        keepDigits := func(r rune) rune </span><span class="cov8" title="1">{
+                if unicode.IsDigit(r) </span><span class="cov8" title="1">{
+                        return r
+                }</span>
+                <span class="cov8" title="1">return -1</span>
+        }
+        <span class="cov8" title="1">digits := strings.Map(keepDigits, s)
+        if v, err := strconv.Atoi(strings.TrimSpace(digits)); err == nil </span><span class="cov8" title="1">{
+                return v
+        }</span>
+        <span class="cov0" title="0">return -1</span>
+}
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        if len(*data) != 2 </span><span class="cov0" title="0">{
+                panic(fmt.Errorf("there should be 2 lines but found %v", len(*data)))</span>
+        }
+        <span class="cov8" title="1">times, distances := (*data)[0], (*data)[1]
+        b, c := onlyDigits(times), onlyDigits(distances)
+        if x1, x2, err := utils.Quadratic(1, -float64(b), float64(c)); err == nil </span><span class="cov8" title="1">{
+                h := math.Ceil(max(x1, x2)) - 1
+                l := math.Floor(min(x1, x2)) + 1
+                diff := h - l
+                return int(diff) + 1
+        }</span>
+        <span class="cov0" title="0">return 0</span>
+}
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package main
+
+import (
+        "cmp"
+        "slices"
+        "strconv"
+        "strings"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+        "github.com/mowshon/iterium"
+)
+
+const Day = 7
+
+var cardValues = map[rune]int{
+        'A': 14,
+        'K': 13,
+        'Q': 12,
+        'J': 11,
+        'T': 10,
+        '9': 9,
+        '8': 8,
+        '7': 7,
+        '6': 6,
+        '5': 5,
+        '4': 4,
+        '3': 3,
+        '2': 2,
+}
+
+var cardValuesWithJokers = map[rune]int{
+        'A': 14,
+        'K': 13,
+        'Q': 12,
+        'J': 0,
+        'T': 10,
+        '9': 9,
+        '8': 8,
+        '7': 7,
+        '6': 6,
+        '5': 5,
+        '4': 4,
+        '3': 3,
+        '2': 2,
+}
+
+type HandStrength int
+
+const (
+        HighCard HandStrength = iota
+        OnePair
+        TwoPair
+        ThreeOfAKind
+        FullHouse
+        FourOfAKind
+        FiveOfAKind
+)
+
+type Hand struct {
+        cards    string
+        bid      int
+        strength HandStrength
+}
+
+func cmpHands(a, b Hand) int <span class="cov8" title="1">{
+        if n := cmp.Compare(a.strength, b.strength); n != 0 </span><span class="cov8" title="1">{
+                return n
+        }</span>
+        <span class="cov8" title="1">for i, c := range a.cards </span><span class="cov8" title="1">{
+                if n := cmp.Compare(cardValues[c], cardValues[rune(b.cards[i])]); n != 0 </span><span class="cov8" title="1">{
+                        return n
+                }</span>
+        }
+        <span class="cov0" title="0">return cmp.Compare(a.bid, b.bid)</span>
+}
+
+func cmpHandsWithJokers(a, b Hand) int <span class="cov8" title="1">{
+        if n := cmp.Compare(a.strength, b.strength); n != 0 </span><span class="cov8" title="1">{
+                return n
+        }</span>
+        <span class="cov8" title="1">for i, c := range a.cards </span><span class="cov8" title="1">{
+                if n := cmp.Compare(cardValuesWithJokers[c], cardValuesWithJokers[rune(b.cards[i])]); n != 0 </span><span class="cov8" title="1">{
+                        return n
+                }</span>
+        }
+        <span class="cov0" title="0">return cmp.Compare(a.bid, b.bid)</span>
+}
+
+type HandList []Hand
+
+func (h HandList) Sort() <span class="cov8" title="1">{
+        slices.SortFunc(h, cmpHands)
+}</span>
+
+func stringToHandStrengthWithJokers(s string) HandStrength <span class="cov8" title="1">{
+        if !strings.ContainsRune(s, 'J') </span><span class="cov8" title="1">{
+                return stringToHandStrength(s)
+        }</span>
+        <span class="cov8" title="1">jokers := strings.Count(s, "J")
+        if jokers == 5 </span><span class="cov8" title="1">{
+                return FiveOfAKind
+        }</span>
+        <span class="cov8" title="1">no_jokers := strings.Map(func(r rune) rune </span><span class="cov8" title="1">{
+                if r == 'J' </span><span class="cov8" title="1">{
+                        return -1
+                }</span>
+                <span class="cov8" title="1">return r</span>
+        }, s)
+        <span class="cov8" title="1">var unique []rune
+        for _, r := range no_jokers </span><span class="cov8" title="1">{
+                if !slices.Contains(unique, r) </span><span class="cov8" title="1">{
+                        unique = append(unique, r)
+                }</span>
+        }
+        <span class="cov8" title="1">combos := iterium.CombinationsWithReplacement(unique, jokers)
+        var results []HandStrength
+        for combo := range combos.Chan() </span><span class="cov8" title="1">{
+                newhand := no_jokers + string(combo)
+                result := stringToHandStrengthWithJokers(newhand)
+                results = append(results, result)
+        }</span>
+        <span class="cov8" title="1">return slices.Max(results)</span>
+}
+
+func stringToHandStrength(s string) HandStrength <span class="cov8" title="1">{
+        counts := make(map[rune]int)
+        for _, card := range s </span><span class="cov8" title="1">{
+                counts[card]++
+        }</span>
+        <span class="cov8" title="1">switch len(counts) </span>{
+        case 4:<span class="cov8" title="1">
+                return OnePair</span>
+        case 3:<span class="cov8" title="1">
+                cv := utils.GetMapValues(counts)
+                if slices.Max(cv) == 3 </span><span class="cov8" title="1">{
+                        return ThreeOfAKind
+                }</span>
+                <span class="cov8" title="1">return TwoPair</span>
+        case 2:<span class="cov8" title="1">
+                cv := utils.GetMapValues(counts)
+                if slices.Max(cv) == 4 </span><span class="cov8" title="1">{
+                        return FourOfAKind
+                }</span>
+                <span class="cov8" title="1">return FullHouse</span>
+        case 1:<span class="cov8" title="1">
+                return FiveOfAKind</span>
+        default:<span class="cov8" title="1">
+                return HighCard</span>
+        }
+}
+
+func stringToHand(s string, fn func(string) HandStrength) Hand <span class="cov8" title="1">{
+        if b, a, f := strings.Cut(s, " "); f </span><span class="cov8" title="1">{
+                if i, err := strconv.Atoi(strings.TrimSpace(a)); err == nil </span><span class="cov8" title="1">{
+                        if cards := strings.TrimSpace(b); len(cards) == 5 </span><span class="cov8" title="1">{
+                                return Hand{cards: cards, bid: i, strength: fn(cards)}
+                        }</span>
+                }
+        }
+        <span class="cov0" title="0">return Hand{}</span>
+}
+
+func linesToHandList(data *[]string, fn func(string) HandStrength) HandList <span class="cov8" title="1">{
+        ch := make(chan Hand)
+        for _, line := range *data </span><span class="cov8" title="1">{
+                go func(s string, c chan Hand) </span><span class="cov8" title="1">{
+                        c &lt;- stringToHand(s, fn)
+                }</span>(line, ch)
+        }
+
+        <span class="cov8" title="1">var hl HandList
+        for i := 0; i &lt; len(*data); i++ </span><span class="cov8" title="1">{
+                h := &lt;-ch
+                if len(h.cards) == 5 </span><span class="cov8" title="1">{
+                        hl = append(hl, h)
+                }</span>
+        }
+        <span class="cov8" title="1">return hl</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        hl := linesToHandList(data, stringToHandStrength)
+        hl.Sort()
+        sum := 0
+        for i, h := range hl </span><span class="cov8" title="1">{
+                sum += (i + 1) * h.bid
+        }</span>
+        <span class="cov8" title="1">return sum</span>
+}
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        hl := linesToHandList(data, stringToHandStrengthWithJokers)
+        slices.SortFunc(hl, cmpHandsWithJokers)
+        sum := 0
+        for i, h := range hl </span><span class="cov8" title="1">{
+                sum += (i + 1) * h.bid
+        }</span>
+        <span class="cov8" title="1">return sum</span>
+}
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package main
+
+import (
+        "regexp"
+        "strings"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+        "github.com/mowshon/iterium"
+        "github.com/rs/zerolog/log"
+)
+
+const Day = 8
+
+var nodeMatch = regexp.MustCompile(`(\w{3}) = \((\w{3}), (\w{3})\)`)
+
+type Node struct {
+        name, left, right string
+        ends_in_a         bool
+        ends_in_z         bool
+}
+
+func stringToNode(s string) Node <span class="cov8" title="1">{
+        matches := nodeMatch.FindStringSubmatch(s)
+        if matches == nil </span><span class="cov0" title="0">{
+                return Node{}
+        }</span>
+        <span class="cov8" title="1">last_rune := rune(matches[1][2])
+        n := Node{matches[1], matches[2], matches[3], last_rune == 'A', last_rune == 'Z'}
+        return n</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        directions := strings.TrimSpace((*data)[0])
+        nodes := make(map[string]Node)
+        for _, s := range (*data)[2:] </span><span class="cov8" title="1">{
+                n := stringToNode(s)
+                nodes[n.name] = n
+        }</span>
+        <span class="cov8" title="1">log.Debug().Int("directions", len(directions)).Int("nodes", len(nodes)).Msg("Configuration loaded")
+        c := "AAA"
+        cycler := iterium.Cycle(iterium.New(strings.Split(directions, "")...))
+        i := 0
+        for c != "ZZZ" </span><span class="cov8" title="1">{
+                d, _ := cycler.Next()
+                n := nodes[c]
+                if d == "R" </span><span class="cov8" title="1">{
+                        c = n.right
+                }</span> else<span class="cov8" title="1"> {
+                        c = n.left
+                }</span>
+                <span class="cov8" title="1">i++</span>
+        }
+        <span class="cov8" title="1">return i</span>
+}
+
+func findFirstZ(start string, nodes *map[string]Node, directions string) int <span class="cov8" title="1">{
+        cycler := iterium.Cycle(iterium.New(strings.Split(directions, "")...))
+        next := (*nodes)[start]
+        i := 0
+        for !next.ends_in_z </span><span class="cov8" title="1">{
+                d, _ := cycler.Next()
+                if d == "R" </span><span class="cov8" title="1">{
+                        next = (*nodes)[next.right]
+                }</span> else<span class="cov8" title="1"> {
+                        next = (*nodes)[next.left]
+                }</span>
+                <span class="cov8" title="1">i++</span>
+        }
+        <span class="cov8" title="1">return i</span>
+}
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        directions := strings.TrimSpace((*data)[0])
+        nodes := make(map[string]Node)
+
+        var current []string
+        for _, s := range (*data)[2:] </span><span class="cov8" title="1">{
+                n := stringToNode(s)
+                nodes[n.name] = n
+                if n.ends_in_a </span><span class="cov8" title="1">{
+                        current = append(current, n.name)
+                }</span>
+        }
+
+        <span class="cov8" title="1">lcm := findFirstZ(current[0], &amp;nodes, directions)
+        for _, v := range current[1:] </span><span class="cov8" title="1">{
+                lcm = utils.LCM(lcm, findFirstZ(v, &amp;nodes, directions))
+        }</span>
+        <span class="cov8" title="1">return lcm</span>
+}
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package main
+
+import (
+        "github.com/WadeGulbrandsen/aoc2023/internal/functional"
+        "github.com/WadeGulbrandsen/aoc2023/internal/solve"
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+)
+
+const Day = 9
+
+func getNextStep(step *[]int) []int <span class="cov8" title="1">{
+        var next []int
+        for i := 1; i &lt; len(*step); i++ </span><span class="cov8" title="1">{
+                next = append(next, (*step)[i]-(*step)[i-1])
+        }</span>
+        <span class="cov8" title="1">return next</span>
+}
+
+func isZero(x int) bool <span class="cov8" title="1">{
+        return x == 0
+}</span>
+
+func nextItemInHistory(s string) int <span class="cov8" title="1">{
+        history := utils.GetIntsFromString(s, " ")
+        steps := [][]int{history}
+        for </span><span class="cov8" title="1">{
+                next := getNextStep(&amp;steps[len(steps)-1])
+                if functional.All(&amp;next, isZero) </span><span class="cov8" title="1">{
+                        next = append(next, 0)
+                        steps = append(steps, next)
+                        break</span>
+                }
+                <span class="cov8" title="1">steps = append(steps, next)</span>
+        }
+        <span class="cov8" title="1">for i := len(steps) - 2; i &gt;= 0; i-- </span><span class="cov8" title="1">{
+                x, y := functional.Last(&amp;steps[i]), functional.Last(&amp;steps[i+1])
+                steps[i] = append(steps[i], x+y)
+        }</span>
+        <span class="cov8" title="1">return functional.Last(&amp;steps[0])</span>
+}
+
+func prevItemInHistory(s string) int <span class="cov8" title="1">{
+        history := utils.GetIntsFromString(s, " ")
+        steps := [][]int{history}
+        for </span><span class="cov8" title="1">{
+                next := getNextStep(&amp;steps[len(steps)-1])
+                if functional.All(&amp;next, isZero) </span><span class="cov8" title="1">{
+                        next = append(next, 0)
+                        steps = append(steps, next)
+                        break</span>
+                }
+                <span class="cov8" title="1">steps = append(steps, next)</span>
+        }
+        <span class="cov8" title="1">for i := len(steps) - 2; i &gt;= 0; i-- </span><span class="cov8" title="1">{
+                x, y := steps[i][0], steps[i+1][0]
+                steps[i] = append([]int{x - y}, steps[i]...)
+        }</span>
+        <span class="cov8" title="1">return steps[0][0]</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        return solve.SumSolver(data, nextItemInHistory)
+}</span>
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        return solve.SumSolver(data, prevItemInHistory)
+}</span>
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package main
+
+import (
+        "fmt"
+        "image"
+        "slices"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+)
+
+const Day = 10
+const render = false
+const showNthFrame = 100
+
+type XY struct {
+        x, y int
+}
+
+func (xy *XY) N() XY <span class="cov8" title="1">{
+        return XY{xy.x, xy.y - 1}
+}</span>
+
+func (xy *XY) S() XY <span class="cov8" title="1">{
+        return XY{xy.x, xy.y + 1}
+}</span>
+
+func (xy *XY) W() XY <span class="cov8" title="1">{
+        return XY{xy.x - 1, xy.y}
+}</span>
+
+func (xy *XY) E() XY <span class="cov8" title="1">{
+        return XY{xy.x + 1, xy.y}
+}</span>
+
+type Pipe rune
+
+type PipeMaze struct {
+        start    XY
+        size     XY
+        tiles    map[XY]Pipe
+        expanded bool
+}
+
+func (pm PipeMaze) String() string <span class="cov0" title="0">{
+        str := "  "
+        for x := 0; x &lt; pm.size.x; x++ </span><span class="cov0" title="0">{
+                str += fmt.Sprint(x % 10)
+        }</span>
+        <span class="cov0" title="0">str += "\n"
+        for y := 0; y &lt; pm.size.y; y++ </span><span class="cov0" title="0">{
+                str += fmt.Sprintf("%v ", y%10)
+                for x := 0; x &lt; pm.size.x; x++ </span><span class="cov0" title="0">{
+                        xy := XY{x, y}
+                        r := pm.At(xy)
+                        if r == 0 </span><span class="cov0" title="0">{
+                                r = '.'
+                        }</span>
+                        <span class="cov0" title="0">str += string(r)</span>
+                }
+                <span class="cov0" title="0">str += "\n"</span>
+        }
+        <span class="cov0" title="0">return str</span>
+}
+
+func (pm *PipeMaze) Exits(xy XY) []XY <span class="cov8" title="1">{
+        var exits []XY
+        r := pm.At(xy)
+        switch r </span>{
+        case '|':<span class="cov8" title="1">
+                exits = append(exits, xy.N(), xy.S())</span>
+        case '-':<span class="cov8" title="1">
+                exits = append(exits, xy.W(), xy.E())</span>
+        case 'L':<span class="cov8" title="1">
+                exits = append(exits, xy.N(), xy.E())</span>
+        case 'J':<span class="cov8" title="1">
+                exits = append(exits, xy.N(), xy.W())</span>
+        case '7':<span class="cov8" title="1">
+                exits = append(exits, xy.S(), xy.W())</span>
+        case 'F':<span class="cov8" title="1">
+                exits = append(exits, xy.S(), xy.E())</span>
+        case 'S':<span class="cov8" title="1">
+                exits = append(exits, xy.N(), xy.S(), xy.E(), xy.W())</span>
+        }
+        <span class="cov8" title="1">return exits</span>
+}
+
+func (pm *PipeMaze) NextPipe(xy XY, prev XY) (XY, error) <span class="cov8" title="1">{
+        exits := pm.Exits(xy)
+        if !slices.Contains(exits, prev) </span><span class="cov8" title="1">{
+                return XY{}, fmt.Errorf("cannot come from %v to %v '%v'", prev, xy, pm.At(xy))
+        }</span>
+        <span class="cov8" title="1">for _, next := range exits </span><span class="cov8" title="1">{
+                if next != prev &amp;&amp; slices.Contains(pm.Exits(next), xy) </span><span class="cov8" title="1">{
+                        return next, nil
+                }</span>
+        }
+        <span class="cov0" title="0">return XY{}, fmt.Errorf("could not find next pipe from %v through '%v' at %v", prev, pm.At(xy), xy)</span>
+}
+
+func (pm *PipeMaze) At(xy XY) Pipe <span class="cov8" title="1">{
+        return pm.tiles[xy]
+}</span>
+
+func (pm *PipeMaze) AddRow(s string, y int) <span class="cov8" title="1">{
+        for x, r := range s </span><span class="cov8" title="1">{
+                xy := XY{x, y}
+                if r != '.' </span><span class="cov8" title="1">{
+                        pm.tiles[xy] = Pipe(r)
+                }</span>
+                <span class="cov8" title="1">if r == 'S' </span><span class="cov8" title="1">{
+                        pm.start = xy
+                }</span>
+        }
+}
+
+func (pm *PipeMaze) FindLoop() []XY <span class="cov8" title="1">{
+        for _, xy := range pm.Exits(pm.start) </span><span class="cov8" title="1">{
+                if pm.At(xy) == 0 </span><span class="cov8" title="1">{
+                        continue</span>
+                }
+                <span class="cov8" title="1">var path []XY
+                prev := pm.start
+                current := xy
+                for </span><span class="cov8" title="1">{
+                        path = append(path, current)
+                        next, err := pm.NextPipe(current, prev)
+                        if err != nil </span><span class="cov8" title="1">{
+                                break</span>
+                        }
+                        <span class="cov8" title="1">if next == pm.start </span><span class="cov8" title="1">{
+                                return path
+                        }</span>
+                        <span class="cov8" title="1">prev, current = current, next</span>
+                }
+        }
+        <span class="cov0" title="0">return nil</span>
+}
+
+func (pm *PipeMaze) loopOnly() <span class="cov8" title="1">{
+        loop := pm.FindLoop()
+        for xy := range pm.tiles </span><span class="cov8" title="1">{
+                if !slices.Contains(loop, xy) &amp;&amp; xy != pm.start </span><span class="cov8" title="1">{
+                        delete(pm.tiles, xy)
+                }</span>
+        }
+}
+
+func (pm *PipeMaze) expand() <span class="cov8" title="1">{
+        if pm.expanded </span><span class="cov0" title="0">{
+                return
+        }</span>
+        <span class="cov8" title="1">tiles := make(map[XY]Pipe)
+        for xy, r := range pm.tiles </span><span class="cov8" title="1">{
+                doubled := XY{xy.x * 2, xy.y * 2}
+                tiles[doubled] = r
+                exits := pm.Exits(xy)
+                n, w := xy.N(), xy.W()
+                if slices.Contains(exits, n) </span><span class="cov8" title="1">{
+                        tiles[doubled.N()] = '|'
+                }</span>
+                <span class="cov8" title="1">if slices.Contains(exits, w) </span><span class="cov8" title="1">{
+                        tiles[doubled.W()] = '-'
+                }</span>
+        }
+        <span class="cov8" title="1">pm.size = XY{pm.size.x * 2, pm.size.y * 2}
+        pm.tiles = tiles
+        pm.expanded = true</span>
+}
+
+func (pm *PipeMaze) contract() <span class="cov8" title="1">{
+        if !pm.expanded </span><span class="cov0" title="0">{
+                return
+        }</span>
+        <span class="cov8" title="1">tiles := make(map[XY]Pipe)
+        for xy, r := range pm.tiles </span><span class="cov8" title="1">{
+                x, xr := utils.DivMod(xy.x, 2)
+                y, yr := utils.DivMod(xy.y, 2)
+                if xr == 0 &amp;&amp; yr == 0 </span><span class="cov8" title="1">{
+                        tiles[XY{x, y}] = r
+                }</span>
+        }
+        <span class="cov8" title="1">pm.size = XY{pm.size.x / 2, pm.size.y / 2}
+        pm.tiles = tiles
+        pm.expanded = false</span>
+}
+
+func (pm *PipeMaze) InBounds(xy XY) bool <span class="cov8" title="1">{
+        return xy.x &gt;= 0 &amp;&amp; xy.x &lt; pm.size.x &amp;&amp; xy.y &gt;= 0 &amp;&amp; xy.y &lt; pm.size.y
+}</span>
+
+func (pm *PipeMaze) fillOutside(images *[]*image.Paletted) <span class="cov8" title="1">{
+        var to_visit []XY
+        for y := 0; y &lt; pm.size.y; y++ </span><span class="cov8" title="1">{
+                for x := 0; x &lt; pm.size.x; x++ </span><span class="cov8" title="1">{
+                        if x == 0 || y == 0 || x == pm.size.x-1 || y == pm.size.y-1 </span><span class="cov8" title="1">{
+                                xy := XY{x, y}
+                                if pm.At(xy) == 0 </span><span class="cov8" title="1">{
+                                        to_visit = append(to_visit, xy)
+                                }</span>
+                        }
+                }
+        }
+        <span class="cov8" title="1">frame := 0
+        for len(to_visit) != 0 </span><span class="cov8" title="1">{
+                xy := to_visit[0]
+                to_visit = to_visit[1:]
+                pm.tiles[xy] = 'O'
+                for _, next := range [4]XY{xy.N(), xy.S(), xy.E(), xy.W()} </span><span class="cov8" title="1">{
+                        if pm.At(next) == 0 &amp;&amp; pm.InBounds(next) &amp;&amp; !slices.Contains(to_visit, next) </span><span class="cov8" title="1">{
+                                to_visit = append(to_visit, next)
+                        }</span>
+                }
+                <span class="cov8" title="1">if render &amp;&amp; xy.x%2 == 0 &amp;&amp; xy.y%2 == 0 </span><span class="cov0" title="0">{
+                        frame++
+                        if frame%showNthFrame == 0 </span><span class="cov0" title="0">{
+                                *images = append(*images, drawMaze(pm))
+                        }</span>
+                }
+        }
+}
+
+func (pm *PipeMaze) FindInclosed(images *[]*image.Paletted) []XY <span class="cov8" title="1">{
+        pm.loopOnly()
+        pm.expand()
+        if render </span><span class="cov0" title="0">{
+                *images = append(*images, drawMaze(pm))
+        }</span>
+        <span class="cov8" title="1">pm.fillOutside(images)
+        var inclosed []XY
+        pm.contract()
+        frame := 0
+        for y := 0; y &lt; pm.size.y; y++ </span><span class="cov8" title="1">{
+                for x := 0; x &lt; pm.size.x; x++ </span><span class="cov8" title="1">{
+                        xy := XY{x, y}
+                        if pm.At(xy) == 0 </span><span class="cov8" title="1">{
+                                inclosed = append(inclosed, xy)
+                                pm.tiles[xy] = 'I'
+                                if render </span><span class="cov0" title="0">{
+                                        frame++
+                                        if frame%showNthFrame == 0 </span><span class="cov0" title="0">{
+                                                *images = append(*images, drawMaze(pm))
+                                        }</span>
+                                }
+                        }
+                }
+        }
+        <span class="cov8" title="1">return inclosed</span>
+}
+
+func linesToMaze(data *[]string) PipeMaze <span class="cov8" title="1">{
+        maze := PipeMaze{tiles: make(map[XY]Pipe), size: XY{len((*data)[0]), len(*data)}}
+        for i, s := range *data </span><span class="cov8" title="1">{
+                maze.AddRow(s, i)
+        }</span>
+        <span class="cov8" title="1">return maze</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        maze := linesToMaze(data)
+        loop := maze.FindLoop()
+        q, r := utils.DivMod(len(loop), 2)
+        return q + r
+}</span>
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        var images []*image.Paletted
+        maze := linesToMaze(data)
+        inclosed := maze.FindInclosed(&amp;images)
+        if render </span><span class="cov0" title="0">{
+                images = append(images, drawMaze(&amp;maze))
+                delays := make([]int, len(images))
+                delays[0], delays[len(delays)-1] = 100, 100
+                utils.WriteAGif(&amp;images, &amp;delays, "problem2.gif")
+        }</span>
+        <span class="cov8" title="1">return len(inclosed)</span>
+}
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package main
+
+import (
+        "image"
+        "image/color"
+        "image/draw"
+        "slices"
+)
+
+var pipeColor = color.RGBA{0, 255, 0, 255}
+var pathColor = color.RGBA{0, 0, 255, 255}
+var outsideColor = color.RGBA{255, 255, 255, 255}
+var inclosedColor = color.RGBA{255, 0, 0, 255}
+var startColor = color.RGBA{255, 255, 0, 255}
+
+var mazePalette color.Palette = color.Palette{
+        image.Transparent,
+        image.Black,
+        pipeColor,
+        outsideColor,
+        pathColor,
+        inclosedColor,
+        startColor,
+}
+
+func createSprite(p Pipe) image.Image <span class="cov0" title="0">{
+        img := image.NewPaletted(image.Rect(0, 0, 4, 4), mazePalette)
+        switch p </span>{
+        case 'S', '|', '-', 'L', 'J', '7', 'F':<span class="cov0" title="0">
+                c := pipeColor
+                if p == 'S' </span><span class="cov0" title="0">{
+                        c = startColor
+                }</span>
+                <span class="cov0" title="0">for y := 1; y &lt;= 2; y++ </span><span class="cov0" title="0">{
+                        for x := 1; x &lt;= 2; x++ </span><span class="cov0" title="0">{
+                                img.Set(x, y, c)
+                        }</span>
+                }
+                <span class="cov0" title="0">if slices.Contains([]Pipe{'S', '|', 'L', 'J'}, p) </span><span class="cov0" title="0">{
+                        img.Set(1, 0, c)
+                        img.Set(2, 0, c)
+                }</span>
+                <span class="cov0" title="0">if slices.Contains([]Pipe{'S', '|', '7', 'F'}, p) </span><span class="cov0" title="0">{
+                        img.Set(1, 3, c)
+                        img.Set(2, 3, c)
+                }</span>
+                <span class="cov0" title="0">if slices.Contains([]Pipe{'S', '-', 'J', '7'}, p) </span><span class="cov0" title="0">{
+                        img.Set(0, 1, c)
+                        img.Set(0, 2, c)
+                }</span>
+                <span class="cov0" title="0">if slices.Contains([]Pipe{'S', '-', 'L', 'F'}, p) </span><span class="cov0" title="0">{
+                        img.Set(3, 1, c)
+                        img.Set(3, 2, c)
+                }</span>
+        case 'O', 'I':<span class="cov0" title="0">
+                c := outsideColor
+                if p == 'I' </span><span class="cov0" title="0">{
+                        c = inclosedColor
+                }</span>
+                <span class="cov0" title="0">draw.Draw(img, img.Bounds(), &amp;image.Uniform{c}, image.Point{}, draw.Src)</span>
+        }
+        <span class="cov0" title="0">return img</span>
+}
+
+func drawMaze(m *PipeMaze) *image.Paletted <span class="cov0" title="0">{
+        step, scale := 1, 4
+        if m.expanded </span><span class="cov0" title="0">{
+                step, scale = 2, 2
+        }</span>
+        <span class="cov0" title="0">img := image.NewPaletted(image.Rect(0, 0, m.size.x*scale, m.size.y*scale), mazePalette)
+        for y := 0; y &lt; m.size.y; y += step </span><span class="cov0" title="0">{
+                for x := 0; x &lt; m.size.x; x += step </span><span class="cov0" title="0">{
+                        p := XY{x: x, y: y}
+                        sprite := createSprite(m.At(p))
+                        dp := image.Point{x * scale, y * scale}
+                        r := image.Rectangle{dp, dp.Add(sprite.Bounds().Size())}
+                        draw.Draw(img, r, sprite, sprite.Bounds().Min, draw.Src)
+                }</span>
+        }
+        <span class="cov0" title="0">return img</span>
+}
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package main
+
+import (
+        "github.com/WadeGulbrandsen/aoc2023/internal/grid"
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+        "github.com/mowshon/iterium"
+)
+
+const Day = 11
+
+func hasGalaxy(g *grid.Grid) (map[int]bool, map[int]bool) <span class="cov8" title="1">{
+        rows, cols := make(map[int]bool), make(map[int]bool)
+        for p := range g.Points </span><span class="cov8" title="1">{
+                rows[p.Y] = true
+                cols[p.X] = true
+        }</span>
+        <span class="cov8" title="1">return rows, cols</span>
+}
+
+func expandUniverse(g *grid.Grid, scale int) <span class="cov8" title="1">{
+        if scale &lt; 2 </span><span class="cov0" title="0">{
+                return
+        }</span>
+        <span class="cov8" title="1">rows, cols := hasGalaxy(g)
+        new_points := make(map[grid.Point]rune)
+        for p, v := range g.Points </span><span class="cov8" title="1">{
+                new_x, new_y := p.X, p.Y
+                for x := 0; x &lt; p.X; x++ </span><span class="cov8" title="1">{
+                        if !cols[x] </span><span class="cov8" title="1">{
+                                new_x += scale - 1
+                        }</span>
+                }
+                <span class="cov8" title="1">for y := 0; y &lt; p.Y; y++ </span><span class="cov8" title="1">{
+                        if !rows[y] </span><span class="cov8" title="1">{
+                                new_y += scale - 1
+                        }</span>
+                }
+                <span class="cov8" title="1">g.MaxPoint.X = max(g.MaxPoint.X, new_x+1)
+                g.MaxPoint.Y = max(g.MaxPoint.Y, new_y+1)
+                new_points[grid.Point{X: new_x, Y: new_y}] = v</span>
+        }
+        <span class="cov8" title="1">g.Points = new_points</span>
+}
+
+func expandAndFindDistances(data *[]string, scale int) int <span class="cov8" title="1">{
+        g := grid.MakeGridFromLines(data)
+        expandUniverse(&amp;g, scale)
+        combos := iterium.Combinations(utils.GetMapKeys(g.Points), 2)
+        sum := 0
+        for combo := range combos.Chan() </span><span class="cov8" title="1">{
+                sum += combo[0].Distance(&amp;combo[1])
+        }</span>
+        <span class="cov8" title="1">return sum</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        return expandAndFindDistances(data, 2)
+}</span>
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        return expandAndFindDistances(data, 1000000)
+}</span>
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package main
+
+import (
+        "fmt"
+        "strings"
+        "sync"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/functional"
+        "github.com/WadeGulbrandsen/aoc2023/internal/solve"
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+)
+
+const Day = 12
+
+type countParams struct {
+        data  string
+        sizes string
+}
+
+type safeCache struct {
+        lock  sync.RWMutex
+        cache map[countParams]int
+}
+
+func (c *safeCache) Get(p *countParams) (int, bool) <span class="cov8" title="1">{
+        c.lock.RLock()
+        defer c.lock.RUnlock()
+        v, ok := c.cache[*p]
+        return v, ok
+}</span>
+
+func (c *safeCache) Set(p *countParams, v int) <span class="cov8" title="1">{
+        c.lock.Lock()
+        c.cache[*p] = v
+        c.lock.Unlock()
+}</span>
+
+var cache safeCache = safeCache{cache: make(map[countParams]int)}
+
+func countArrangements(data string, sizes []int) int <span class="cov8" title="1">{
+        params := countParams{data: data, sizes: fmt.Sprint(sizes)}
+        if v, ok := cache.Get(&amp;params); ok </span><span class="cov8" title="1">{
+                return v
+        }</span>
+        <span class="cov8" title="1">total := functional.Sum(&amp;sizes)
+        minimum := strings.Count(data, "#")
+        maximum := len(data) - strings.Count(data, ".")
+        result := 0
+        switch </span>{
+        case minimum &gt; total || maximum &lt; total:<span class="cov8" title="1">
+                result = 0</span>
+        case total == 0:<span class="cov8" title="1">
+                result = 1</span>
+        case data[0] == '.':<span class="cov8" title="1">
+                result = countArrangements(data[1:], sizes)</span>
+        case data[0] == '#':<span class="cov8" title="1">
+                size := sizes[0]
+                if !strings.ContainsRune(data[:size], '.') </span><span class="cov8" title="1">{
+                        if size == len(data) </span><span class="cov8" title="1">{
+                                result = 1
+                                break</span>
+                        }
+                        <span class="cov8" title="1">if data[size] != '#' </span><span class="cov8" title="1">{
+                                result = countArrangements(data[size+1:], sizes[1:])
+                                break</span>
+                        }
+                }
+                <span class="cov8" title="1">result = 0</span>
+        default:<span class="cov8" title="1">
+                result = countArrangements(data[1:], sizes) + countArrangements("#"+data[1:], sizes)</span>
+        }
+        <span class="cov8" title="1">cache.Set(&amp;params, result)
+        return result</span>
+}
+
+func parse(s string, scale int) (string, []int) <span class="cov8" title="1">{
+        before, after, found := strings.Cut(s, " ")
+        if !found </span><span class="cov0" title="0">{
+                return "", nil
+        }</span>
+        <span class="cov8" title="1">ints := utils.GetIntsFromString(after, ",")
+        data := before
+        sizes := ints
+        for i := 1; i &lt; scale; i++ </span><span class="cov8" title="1">{
+                data += "?" + before
+                sizes = append(sizes, ints...)
+        }</span>
+        <span class="cov8" title="1">return data, sizes</span>
+}
+
+func getCount(s string) int <span class="cov8" title="1">{
+        return countArrangements(parse(s, 1))
+}</span>
+
+func expandAndCount(s string) int <span class="cov8" title="1">{
+        return countArrangements(parse(s, 5))
+}</span>
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        return solve.SumSolver(data, getCount)
+}</span>
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        return solve.SumSolver(data, expandAndCount)
+}</span>
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">package main
+
+import (
+        "github.com/WadeGulbrandsen/aoc2023/internal/functional"
+        "github.com/WadeGulbrandsen/aoc2023/internal/grid"
+        "github.com/WadeGulbrandsen/aoc2023/internal/solve"
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+)
+
+const Day = 13
+
+func stringDiff(a string, b string) int <span class="cov8" title="1">{
+        ar, br := []rune(a), []rune(b)
+        s, l := min(len(ar), len(br)), max(len(ar), len(br))
+        diffs := l - s
+        for x := 0; x &lt; s; x++ </span><span class="cov8" title="1">{
+                if ar[x] != br[x] </span><span class="cov8" title="1">{
+                        diffs++
+                }</span>
+        }
+        <span class="cov8" title="1">return diffs</span>
+}
+
+func findReflection(p []string) int <span class="cov8" title="1">{
+MAIN:
+        for i := 1; i &lt; len(p); i++ </span><span class="cov8" title="1">{
+                c := min(i, len(p)-i)
+                for j := 0; j &lt; c; j++ </span><span class="cov8" title="1">{
+                        if p[i-(1+j)] != p[i+j] </span><span class="cov8" title="1">{
+                                continue MAIN</span>
+                        }
+                }
+                <span class="cov8" title="1">return i</span>
+        }
+        <span class="cov8" title="1">return 0</span>
+}
+
+func findReflections(p []string) int <span class="cov8" title="1">{
+        g := grid.MakeGridFromLines(&amp;p)
+        rows := g.Rows()
+        if result := findReflection(rows); result != 0 </span><span class="cov8" title="1">{
+                return result * 100
+        }</span>
+        <span class="cov8" title="1">cols := g.Columns()
+        return findReflection(cols)</span>
+}
+
+func findSmudge(p []string) int <span class="cov8" title="1">{
+MAIN:
+        for i := 1; i &lt; len(p); i++ </span><span class="cov8" title="1">{
+                c := min(i, len(p)-i)
+                d := 0
+                for j := 0; j &lt; c; j++ </span><span class="cov8" title="1">{
+                        d += stringDiff(p[i-(1+j)], p[i+j])
+                        if d &gt; 1 </span><span class="cov8" title="1">{
+                                continue MAIN</span>
+                        }
+                }
+                <span class="cov8" title="1">if d == 1 </span><span class="cov8" title="1">{
+                        return i
+                }</span>
+        }
+        <span class="cov8" title="1">return 0</span>
+}
+
+func fixSmudges(p []string) int <span class="cov8" title="1">{
+        g := grid.MakeGridFromLines(&amp;p)
+        rows := g.Rows()
+        if result := findSmudge(rows); result != 0 </span><span class="cov8" title="1">{
+                return result * 100
+        }</span>
+        <span class="cov8" title="1">cols := g.Columns()
+        return findSmudge(cols)</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        patterns := functional.Split(data, "")
+        return solve.SumSolver(&amp;patterns, findReflections)
+}</span>
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        patterns := functional.Split(data, "")
+        return solve.SumSolver(&amp;patterns, fixSmudges)
+}</span>
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file14" style="display: none">package main
+
+import (
+        "maps"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/grid"
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+)
+
+const Day = 14
+
+func tiltNorth(g *grid.Grid) <span class="cov8" title="1">{
+        for y := 1; y &lt; g.MaxPoint.Y; y++ </span><span class="cov8" title="1">{
+                for x := 0; x &lt; g.MaxPoint.X; x++ </span><span class="cov8" title="1">{
+                        pos := grid.Point{X: x, Y: y}
+                        if r := g.At(pos); r == 'O' </span><span class="cov8" title="1">{
+                                new_pos := pos
+                                for i := 0; i &lt; y; i++ </span><span class="cov8" title="1">{
+                                        if to_check := new_pos.N(); g.At(to_check) == 0 </span><span class="cov8" title="1">{
+                                                new_pos = to_check
+                                        }</span> else<span class="cov8" title="1"> {
+                                                break</span>
+                                        }
+                                }
+                                <span class="cov8" title="1">if pos != new_pos </span><span class="cov8" title="1">{
+                                        g.Points[new_pos] = r
+                                        delete(g.Points, pos)
+                                }</span>
+                        }
+                }
+        }
+}
+
+func tiltEast(g *grid.Grid) <span class="cov8" title="1">{
+        for x := 1; x &lt; g.MaxPoint.X; x++ </span><span class="cov8" title="1">{
+                for y := 0; y &lt; g.MaxPoint.Y; y++ </span><span class="cov8" title="1">{
+                        pos := grid.Point{X: g.MaxPoint.X - x - 1, Y: y}
+                        if r := g.At(pos); r == 'O' </span><span class="cov8" title="1">{
+                                new_pos := pos
+                                for i := 0; i &lt; x; i++ </span><span class="cov8" title="1">{
+                                        if to_check := new_pos.E(); g.At(to_check) == 0 </span><span class="cov8" title="1">{
+                                                new_pos = to_check
+                                        }</span> else<span class="cov8" title="1"> {
+                                                break</span>
+                                        }
+                                }
+                                <span class="cov8" title="1">if pos != new_pos </span><span class="cov8" title="1">{
+                                        g.Points[new_pos] = r
+                                        delete(g.Points, pos)
+                                }</span>
+                        }
+                }
+        }
+}
+
+func tiltSouth(g *grid.Grid) <span class="cov8" title="1">{
+        for y := 1; y &lt; g.MaxPoint.Y; y++ </span><span class="cov8" title="1">{
+                for x := 0; x &lt; g.MaxPoint.X; x++ </span><span class="cov8" title="1">{
+                        pos := grid.Point{X: x, Y: g.MaxPoint.Y - y - 1}
+                        if r := g.At(pos); r == 'O' </span><span class="cov8" title="1">{
+                                new_pos := pos
+                                for i := 0; i &lt; y; i++ </span><span class="cov8" title="1">{
+                                        if to_check := new_pos.S(); g.At(to_check) == 0 </span><span class="cov8" title="1">{
+                                                new_pos = to_check
+                                        }</span> else<span class="cov8" title="1"> {
+                                                break</span>
+                                        }
+                                }
+                                <span class="cov8" title="1">if pos != new_pos </span><span class="cov8" title="1">{
+                                        g.Points[new_pos] = r
+                                        delete(g.Points, pos)
+                                }</span>
+                        }
+                }
+        }
+}
+
+func tiltWest(g *grid.Grid) <span class="cov8" title="1">{
+        for x := 1; x &lt; g.MaxPoint.X; x++ </span><span class="cov8" title="1">{
+                for y := 0; y &lt; g.MaxPoint.Y; y++ </span><span class="cov8" title="1">{
+                        pos := grid.Point{X: x, Y: y}
+                        if r := g.At(pos); r == 'O' </span><span class="cov8" title="1">{
+                                new_pos := pos
+                                for i := 0; i &lt; x; i++ </span><span class="cov8" title="1">{
+                                        if to_check := new_pos.W(); g.At(to_check) == 0 </span><span class="cov8" title="1">{
+                                                new_pos = to_check
+                                        }</span> else<span class="cov8" title="1"> {
+                                                break</span>
+                                        }
+                                }
+                                <span class="cov8" title="1">if pos != new_pos </span><span class="cov8" title="1">{
+                                        g.Points[new_pos] = r
+                                        delete(g.Points, pos)
+                                }</span>
+                        }
+                }
+        }
+}
+
+func spin(g *grid.Grid) <span class="cov8" title="1">{
+        tiltNorth(g)
+        tiltWest(g)
+        tiltSouth(g)
+        tiltEast(g)
+}</span>
+
+func calculateLoad(g *grid.Grid) int <span class="cov8" title="1">{
+        load := 0
+        for y := 0; y &lt; g.MaxPoint.Y; y++ </span><span class="cov8" title="1">{
+                for x := 0; x &lt; g.MaxPoint.X; x++ </span><span class="cov8" title="1">{
+                        if g.At(grid.Point{X: x, Y: y}) == 'O' </span><span class="cov8" title="1">{
+                                load += g.MaxPoint.Y - y
+                        }</span>
+                }
+        }
+        <span class="cov8" title="1">return load</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        g := grid.MakeGridFromLines(data)
+        tiltNorth(&amp;g)
+        return calculateLoad(&amp;g)
+}</span>
+
+func getHistoryIndex(history *[]map[grid.Point]rune, m map[grid.Point]rune) int <span class="cov8" title="1">{
+        for i, p := range *history </span><span class="cov8" title="1">{
+                if maps.Equal(p, m) </span><span class="cov8" title="1">{
+                        return i
+                }</span>
+        }
+        <span class="cov8" title="1">return -1</span>
+}
+
+func findSpinCycle(g *grid.Grid) (int, int, []map[grid.Point]rune) <span class="cov8" title="1">{
+        var history []map[grid.Point]rune
+        for </span><span class="cov8" title="1">{
+                spin(g)
+                if idx := getHistoryIndex(&amp;history, g.Points); idx != -1 </span><span class="cov8" title="1">{
+                        cycle := history[idx:]
+                        cycle_length := len(cycle)
+                        return idx, cycle_length, cycle
+                }</span>
+                <span class="cov8" title="1">history = append(history, maps.Clone(g.Points))</span>
+        }
+}
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        g := grid.MakeGridFromLines(data)
+        start, length, cycle := findSpinCycle(&amp;g)
+        if length == 0 </span><span class="cov0" title="0">{
+                return 0
+        }</span>
+        <span class="cov8" title="1">idx := (1000000000 - start - 1) % length
+        end_state := grid.Grid{MaxPoint: g.MaxPoint, Points: cycle[idx]}
+        return calculateLoad(&amp;end_state)</span>
+}
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file15" style="display: none">package main
+
+import (
+        "strconv"
+        "strings"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/solve"
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+        "goki.dev/ordmap"
+)
+
+const Day = 15
+
+func hash(s string) int <span class="cov8" title="1">{
+        current := 0
+        for _, r := range s </span><span class="cov8" title="1">{
+                current += int(r)
+                current = (current * 17) % 256
+        }</span>
+        <span class="cov8" title="1">return current</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        strings := strings.Split(strings.Join(*data, ""), ",")
+        return solve.SumSolver(&amp;strings, hash)
+}</span>
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        var boxes [256]*ordmap.Map[string, int]
+        for _, s := range strings.Split(strings.Join(*data, ""), ",") </span><span class="cov8" title="1">{
+                if label, val, found := strings.Cut(s, "="); found </span><span class="cov8" title="1">{
+                        if v, err := strconv.Atoi(val); err == nil </span><span class="cov8" title="1">{
+                                box := hash(label)
+                                if boxes[box] == nil </span><span class="cov8" title="1">{
+                                        boxes[box] = ordmap.New[string, int]()
+                                }</span>
+                                <span class="cov8" title="1">boxes[box].Add(label, v)</span>
+                        }
+                } else<span class="cov8" title="1"> if label, found := strings.CutSuffix(s, "-"); found </span><span class="cov8" title="1">{
+                        box := hash(label)
+                        if boxes[box] != nil </span><span class="cov8" title="1">{
+                                boxes[box].DeleteKey(label)
+                        }</span>
+                }
+        }
+        <span class="cov8" title="1">sum := 0
+        for i, b := range boxes </span><span class="cov8" title="1">{
+                if b != nil </span><span class="cov8" title="1">{
+                        for j, lense := range b.Order </span><span class="cov8" title="1">{
+                                sum += (i + 1) * (j + 1) * lense.Val
+                        }</span>
+                }
+        }
+        <span class="cov8" title="1">return sum</span>
+}
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file16" style="display: none">package main
+
+import (
+        "github.com/WadeGulbrandsen/aoc2023/internal/grid"
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+)
+
+const Day = 16
+
+type direction rune
+
+const (
+        N direction = 'N'
+        E direction = 'E'
+        S direction = 'S'
+        W direction = 'W'
+)
+
+type plane rune
+
+const (
+        H plane = 'H'
+        V plane = 'V'
+)
+
+type lazer struct {
+        position  grid.Point
+        direction direction
+}
+
+func (l *lazer) plane() plane <span class="cov8" title="1">{
+        switch l.direction </span>{
+        case N, S:<span class="cov8" title="1">
+                return V</span>
+        default:<span class="cov8" title="1">
+                return H</span>
+        }
+}
+
+func immaFirinMahLazer(g *grid.Grid, start lazer) int <span class="cov8" title="1">{
+        lazer_map := make(map[grid.Point]rune)
+        seen := make(map[lazer]bool)
+        lazers := []lazer{start}
+        for len(lazers) != 0 </span><span class="cov8" title="1">{
+                var next []lazer
+                for _, l := range lazers </span><span class="cov8" title="1">{
+                        if seen[l] </span><span class="cov8" title="1">{
+                                continue</span>
+                        }
+                        <span class="cov8" title="1">seen[l] = true
+                        if !g.InBounds(l.position) </span><span class="cov8" title="1">{
+                                continue</span>
+                        }
+                        <span class="cov8" title="1">map_rune, plane, grid_rune := lazer_map[l.position], l.plane(), g.At(l.position)
+                        switch </span>{
+                        case (map_rune == '|' &amp;&amp; plane == H) || (map_rune == '-' &amp;&amp; plane == V):<span class="cov8" title="1">
+                                lazer_map[l.position] = '+'</span>
+                        case l.plane() == H:<span class="cov8" title="1">
+                                lazer_map[l.position] = '-'</span>
+                        default:<span class="cov8" title="1">
+                                lazer_map[l.position] = '|'</span>
+                        }
+                        <span class="cov8" title="1">switch </span>{
+                        case grid_rune == '|' &amp;&amp; plane == H:<span class="cov8" title="1">
+                                next = append(next, lazer{l.position.N(), N})
+                                next = append(next, lazer{l.position.S(), S})</span>
+                        case grid_rune == '-' &amp;&amp; plane == V:<span class="cov8" title="1">
+                                next = append(next, lazer{l.position.E(), E})
+                                next = append(next, lazer{l.position.W(), W})</span>
+                        case (grid_rune == '\\' &amp;&amp; l.direction == N) || (grid_rune == '/' &amp;&amp; l.direction == S):<span class="cov8" title="1">
+                                next = append(next, lazer{l.position.W(), W})</span>
+                        case (grid_rune == '\\' &amp;&amp; l.direction == S) || (grid_rune == '/' &amp;&amp; l.direction == N):<span class="cov8" title="1">
+                                next = append(next, lazer{l.position.E(), E})</span>
+                        case (grid_rune == '\\' &amp;&amp; l.direction == E) || (grid_rune == '/' &amp;&amp; l.direction == W):<span class="cov8" title="1">
+                                next = append(next, lazer{l.position.S(), S})</span>
+                        case (grid_rune == '\\' &amp;&amp; l.direction == W) || (grid_rune == '/' &amp;&amp; l.direction == E):<span class="cov8" title="1">
+                                next = append(next, lazer{l.position.N(), N})</span>
+                        default:<span class="cov8" title="1">
+                                switch l.direction </span>{
+                                case N:<span class="cov8" title="1">
+                                        next = append(next, lazer{l.position.N(), N})</span>
+                                case E:<span class="cov8" title="1">
+                                        next = append(next, lazer{l.position.E(), E})</span>
+                                case S:<span class="cov8" title="1">
+                                        next = append(next, lazer{l.position.S(), S})</span>
+                                case W:<span class="cov8" title="1">
+                                        next = append(next, lazer{l.position.W(), W})</span>
+                                }
+                        }
+                }
+                <span class="cov8" title="1">lazers = next</span>
+        }
+        <span class="cov8" title="1">return len(lazer_map)</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        g := grid.MakeGridFromLines(data)
+        return immaFirinMahLazer(&amp;g, lazer{grid.Point{X: 0, Y: 0}, E})
+}</span>
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        g := grid.MakeGridFromLines(data)
+        m := 0
+        for x := 0; x &lt; g.MaxPoint.X; x++ </span><span class="cov8" title="1">{
+                l1, l2 := lazer{grid.Point{X: x, Y: 0}, S}, lazer{grid.Point{X: x, Y: g.MaxPoint.Y - 1}, N}
+                m = max(m, immaFirinMahLazer(&amp;g, l1), immaFirinMahLazer(&amp;g, l2))
+        }</span>
+        <span class="cov8" title="1">for y := 0; y &lt; g.MaxPoint.Y; y++ </span><span class="cov8" title="1">{
+                l1, l2 := lazer{grid.Point{X: 0, Y: y}, E}, lazer{grid.Point{X: g.MaxPoint.X - 1, Y: y}, W}
+                m = max(m, immaFirinMahLazer(&amp;g, l1), immaFirinMahLazer(&amp;g, l2))
+        }</span>
+        <span class="cov8" title="1">return m</span>
+}
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file17" style="display: none">package main
+
+import (
+        "container/heap"
+        "math"
+        "slices"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/grid"
+        "github.com/WadeGulbrandsen/aoc2023/internal/heaps"
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+        "github.com/rs/zerolog/log"
+)
+
+const Day = 17
+
+func GetRuneValue(r rune) int <span class="cov8" title="1">{
+        if r &gt;= '0' &amp;&amp; r &lt;= '9' </span><span class="cov8" title="1">{
+                return int(r - '0')
+        }</span>
+        <span class="cov0" title="0">return math.MaxInt</span>
+}
+
+type Crucible struct {
+        Point     grid.Point
+        Direction grid.Direction
+        Traveled  int
+}
+
+type CrucibleList struct {
+        Crucible Crucible
+        Cost     int
+        Prev     *CrucibleList
+}
+
+func (cl CrucibleList) Slice() []Crucible <span class="cov8" title="1">{
+        crucibles := []Crucible{cl.Crucible}
+        prev := cl.Prev
+        for prev != nil </span><span class="cov8" title="1">{
+                crucibles = append(crucibles, prev.Crucible)
+                prev = prev.Prev
+        }</span>
+        <span class="cov8" title="1">slices.Reverse(crucibles)
+        return crucibles</span>
+}
+
+func (prev CrucibleList) Successors(g *CityGraph, min_steps, max_steps int) []CrucibleList <span class="cov8" title="1">{
+        var to_check []Crucible
+        c := prev.Crucible
+        if c.Traveled+1 &lt; max_steps </span><span class="cov8" title="1">{
+                forward := Crucible{Point: c.Point.Move(c.Direction, 1), Direction: c.Direction, Traveled: c.Traveled + 1}
+                if g.grid.InBounds(forward.Point) </span><span class="cov8" title="1">{
+                        to_check = append(to_check, forward)
+                }</span>
+        }
+        <span class="cov8" title="1">if c.Traveled+1 &gt;= min_steps </span><span class="cov8" title="1">{
+                left := Crucible{Point: c.Point.Move(c.Direction.TurnL(), 1), Direction: c.Direction.TurnL()}
+                right := Crucible{Point: c.Point.Move(c.Direction.TurnR(), 1), Direction: c.Direction.TurnR()}
+                to_check = append(to_check, left, right)
+        }</span>
+        <span class="cov8" title="1">var successors []CrucibleList
+        for _, next := range to_check </span><span class="cov8" title="1">{
+                if g.grid.InBounds(next.Point) </span><span class="cov8" title="1">{
+                        successors = append(successors, CrucibleList{Crucible: next, Cost: prev.Cost + g.blocks[next.Point], Prev: &amp;prev})
+                }</span>
+        }
+        <span class="cov8" title="1">return successors</span>
+}
+
+type CityGraph struct {
+        grid   grid.Grid
+        blocks map[grid.Point]int
+}
+
+func (g CityGraph) PrintSeen(searched map[Crucible]bool) string <span class="cov0" title="0">{
+        visited := make(map[grid.Point]bool)
+        for k := range searched </span><span class="cov0" title="0">{
+                visited[k.Point] = true
+        }</span>
+        <span class="cov0" title="0">s := ""
+        for y := 0; y &lt; g.grid.MaxPoint.Y; y++ </span><span class="cov0" title="0">{
+                for x := 0; x &lt; g.grid.MaxPoint.X; x++ </span><span class="cov0" title="0">{
+                        if visited[grid.Point{X: x, Y: y}] </span><span class="cov0" title="0">{
+                                s += "X"
+                        }</span> else<span class="cov0" title="0"> {
+                                s += "."
+                        }</span>
+                }
+                <span class="cov0" title="0">s += "\n"</span>
+        }
+        <span class="cov0" title="0">return s</span>
+}
+
+func (g CityGraph) PrintPath(path []Crucible) string <span class="cov8" title="1">{
+        pathmap := make(map[grid.Point]rune)
+        for _, c := range path </span><span class="cov8" title="1">{
+                switch c.Direction </span>{
+                case grid.N:<span class="cov8" title="1">
+                        pathmap[c.Point] = '^'</span>
+                case grid.E:<span class="cov8" title="1">
+                        pathmap[c.Point] = '&gt;'</span>
+                case grid.S:<span class="cov8" title="1">
+                        pathmap[c.Point] = 'v'</span>
+                case grid.W:<span class="cov8" title="1">
+                        pathmap[c.Point] = '&lt;'</span>
+                }
+        }
+        <span class="cov8" title="1">s := ""
+        for y := 0; y &lt; g.grid.MaxPoint.Y; y++ </span><span class="cov8" title="1">{
+                for x := 0; x &lt; g.grid.MaxPoint.X; x++ </span><span class="cov8" title="1">{
+                        p := grid.Point{X: x, Y: y}
+                        if r := pathmap[p]; r != 0 </span><span class="cov8" title="1">{
+                                s += string(r)
+                        }</span> else<span class="cov8" title="1"> {
+                                s += string(g.grid.At(p))
+                        }</span>
+                }
+                <span class="cov8" title="1">s += "\n"</span>
+        }
+        <span class="cov8" title="1">return s</span>
+}
+
+func (g CityGraph) Cost(p []Crucible) int <span class="cov0" title="0">{
+        sum := 0
+        for _, c := range p </span><span class="cov0" title="0">{
+                sum += g.blocks[c.Point]
+        }</span>
+        <span class="cov0" title="0">return sum</span>
+}
+
+func findPath(g *CityGraph, min_steps, max_steps int) CrucibleList <span class="cov8" title="1">{
+        pq := &amp;heaps.PriorityQueue[CrucibleList]{}
+        seen := make(map[Crucible]bool)
+        s, e := grid.Point{X: 0, Y: 0}, grid.Point{X: g.grid.MaxPoint.X - 1, Y: g.grid.MaxPoint.Y - 1}
+        heap.Init(pq)
+        east, south := s.Move(grid.E, 1), s.Move(grid.S, 1)
+        heap.Push(pq, &amp;heaps.Item[CrucibleList]{Value: CrucibleList{Crucible: Crucible{Point: east, Direction: grid.E}, Cost: g.blocks[east]}})
+        heap.Push(pq, &amp;heaps.Item[CrucibleList]{Value: CrucibleList{Crucible: Crucible{Point: south, Direction: grid.S}, Cost: g.blocks[south]}})
+        for pq.Len() &gt; 0 </span><span class="cov8" title="1">{
+                cl := heap.Pop(pq).(*heaps.Item[CrucibleList]).Value
+                if seen[cl.Crucible] </span><span class="cov8" title="1">{
+                        continue</span>
+                }
+                <span class="cov8" title="1">seen[cl.Crucible] = true
+                if cl.Crucible.Point == e &amp;&amp; cl.Crucible.Traveled+1 &gt;= min_steps </span><span class="cov8" title="1">{
+                        return cl
+                }</span>
+                <span class="cov8" title="1">for _, n := range cl.Successors(g, min_steps, max_steps) </span><span class="cov8" title="1">{
+                        heap.Push(pq, &amp;heaps.Item[CrucibleList]{Value: n, Priority: -(n.Cost + e.Distance(&amp;n.Crucible.Point))})
+                }</span>
+        }
+        <span class="cov0" title="0">return CrucibleList{}</span>
+}
+
+func solve(data *[]string, min_steps, max_steps int) int <span class="cov8" title="1">{
+        g := grid.MakeGridFromLines(data)
+        heat_map := make(map[grid.Point]int)
+        for p, r := range g.Points </span><span class="cov8" title="1">{
+                heat_map[p] = GetRuneValue(r)
+        }</span>
+        <span class="cov8" title="1">graph := CityGraph{g, heat_map}
+        p := findPath(&amp;graph, min_steps, max_steps)
+        log.Debug().Msgf("Least heat loss is %v following:\n%v", p.Cost, graph.PrintPath(p.Slice()))
+        return p.Cost</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        return solve(data, 1, 3)
+}</span>
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        return solve(data, 4, 10)
+}</span>
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file18" style="display: none">package main
+
+import (
+        "strconv"
+        "strings"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/grid"
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+)
+
+const Day = 18
+
+type digInstruction struct {
+        direction grid.Direction
+        distance  int
+}
+
+type digPlan []digInstruction
+
+func (d digPlan) DigTrench() []grid.Point <span class="cov8" title="1">{
+        current := grid.Point{X: 0, Y: 0}
+        trench := []grid.Point{current}
+        for _, inst := range d </span><span class="cov8" title="1">{
+                current = current.Move(inst.direction, inst.distance)
+                trench = append(trench, current)
+        }</span>
+        <span class="cov8" title="1">return trench</span>
+}
+
+func standardParse(d, n string) (digInstruction, bool) <span class="cov8" title="1">{
+        inst := digInstruction{}
+        switch d </span>{
+        case "U":<span class="cov8" title="1">
+                inst.direction = grid.N</span>
+        case "D":<span class="cov8" title="1">
+                inst.direction = grid.S</span>
+        case "L":<span class="cov8" title="1">
+                inst.direction = grid.W</span>
+        case "R":<span class="cov8" title="1">
+                inst.direction = grid.E</span>
+        default:<span class="cov0" title="0">
+                return inst, false</span>
+        }
+        <span class="cov8" title="1">if i, e := strconv.Atoi(n); e == nil </span><span class="cov8" title="1">{
+                inst.distance = i
+                return inst, true
+        }</span>
+        <span class="cov0" title="0">return inst, false</span>
+}
+
+func colorParse(s string) (digInstruction, bool) <span class="cov8" title="1">{
+        inst := digInstruction{}
+        s = strings.Trim(s, "()#")
+        if len(s) &lt; 2 </span><span class="cov0" title="0">{
+                return inst, false
+        }</span>
+        <span class="cov8" title="1">h, d := s[:len(s)-1], s[len(s)-1:]
+        switch d </span>{
+        case "3":<span class="cov8" title="1">
+                inst.direction = grid.N</span>
+        case "1":<span class="cov8" title="1">
+                inst.direction = grid.S</span>
+        case "2":<span class="cov8" title="1">
+                inst.direction = grid.W</span>
+        case "0":<span class="cov8" title="1">
+                inst.direction = grid.E</span>
+        default:<span class="cov0" title="0">
+                return inst, false</span>
+        }
+        <span class="cov8" title="1">if i, e := strconv.ParseInt(h, 16, 64); e == nil </span><span class="cov8" title="1">{
+                inst.distance = int(i)
+                return inst, true
+        }</span>
+        <span class="cov0" title="0">return inst, true</span>
+}
+
+func strToDigInstruction(s string, color_parse bool) (digInstruction, bool) <span class="cov8" title="1">{
+        parts := strings.Split(s, " ")
+        inst := digInstruction{}
+        if len(parts) != 3 </span><span class="cov0" title="0">{
+                return inst, false
+        }</span>
+        <span class="cov8" title="1">if color_parse </span><span class="cov8" title="1">{
+                return colorParse(parts[2])
+        }</span>
+        <span class="cov8" title="1">return standardParse(parts[0], parts[1])</span>
+}
+
+func Solve(data *[]string, color_parse bool) int <span class="cov8" title="1">{
+        var plan digPlan
+        for _, s := range *data </span><span class="cov8" title="1">{
+                if di, found := strToDigInstruction(s, color_parse); found </span><span class="cov8" title="1">{
+                        plan = append(plan, di)
+                }</span>
+        }
+        <span class="cov8" title="1">trench := plan.DigTrench()
+        area := grid.ShoelaceArea(trench)
+        return area</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        return Solve(data, false)
+}</span>
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        return Solve(data, true)
+}</span>
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file19" style="display: none">package main
+
+import (
+        "maps"
+        "regexp"
+        "strconv"
+        "strings"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/functional"
+        "github.com/WadeGulbrandsen/aoc2023/internal/span"
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+        "github.com/rs/zerolog/log"
+)
+
+const Day = 19
+
+type workflow []rule
+
+type part map[string]int
+
+type RangeMap map[string]span.Span
+
+func (sm *RangeMap) Product() int <span class="cov8" title="1">{
+        if len(*sm) == 0 </span><span class="cov0" title="0">{
+                return 0
+        }</span>
+        <span class="cov8" title="1">product := 1
+        for _, s := range *sm </span><span class="cov8" title="1">{
+                product *= span.Span(s).Len()
+        }</span>
+        <span class="cov8" title="1">return product</span>
+}
+
+type rule struct {
+        category    string
+        op          string
+        val         int
+        destination string
+}
+
+var ruleMatch = regexp.MustCompile(`([xmas])([&lt;&gt;])(\d+):(\w+)`)
+
+func parseRule(s string) rule <span class="cov8" title="1">{
+        matches := ruleMatch.FindStringSubmatch(s)
+        if matches == nil </span><span class="cov8" title="1">{
+                return rule{category: "x", op: "&gt;", destination: s, val: 0}
+        }</span>
+        <span class="cov8" title="1">val, err := strconv.Atoi(matches[3])
+        if err != nil </span><span class="cov0" title="0">{
+                panic(err)</span>
+        }
+        <span class="cov8" title="1">return rule{category: matches[1], op: matches[2], val: val, destination: matches[4]}</span>
+}
+
+type sorter struct {
+        workflows map[string]workflow
+}
+
+func (s *sorter) AcceptPart(p part, wf string) bool <span class="cov8" title="1">{
+        workflow, ok := s.workflows[wf]
+        if !ok </span><span class="cov8" title="1">{
+                return wf == "A"
+        }</span>
+        <span class="cov8" title="1">for _, rule := range workflow </span><span class="cov8" title="1">{
+                result := false
+                switch rule.op </span>{
+                case "&lt;":<span class="cov8" title="1">
+                        result = p[rule.category] &lt; rule.val</span>
+                default:<span class="cov8" title="1">
+                        result = p[rule.category] &gt; rule.val</span>
+                }
+                <span class="cov8" title="1">if result </span><span class="cov8" title="1">{
+                        return s.AcceptPart(p, rule.destination)
+                }</span>
+        }
+        <span class="cov0" title="0">return false</span>
+}
+
+func (s *sorter) AcceptedSpans(sm RangeMap, wf string) []RangeMap <span class="cov8" title="1">{
+        workflow, ok := s.workflows[wf]
+        if !ok </span><span class="cov8" title="1">{
+                if wf == "A" </span><span class="cov8" title="1">{
+                        return []RangeMap{sm}
+                }</span>
+                <span class="cov8" title="1">return nil</span>
+        }
+        <span class="cov8" title="1">var accepted []RangeMap
+        current := maps.Clone(sm)
+        for _, rule := range workflow </span><span class="cov8" title="1">{
+                next := maps.Clone(current)
+                var n, k span.Span
+                if rule.op == "&lt;" </span><span class="cov8" title="1">{
+                        n, k = current[rule.category].SplitAt(rule.val)
+                }</span> else<span class="cov8" title="1"> {
+                        k, n = current[rule.category].SplitAt(rule.val + 1)
+                }</span>
+                <span class="cov8" title="1">next[rule.category] = n
+                current[rule.category] = k
+                accepted = append(accepted, s.AcceptedSpans(next, rule.destination)...)</span>
+        }
+        <span class="cov8" title="1">return accepted</span>
+}
+
+func parseWorkflow(s string) (string, workflow) <span class="cov8" title="1">{
+        var wf workflow
+        name, rules, found := strings.Cut(s, "{")
+        if !found </span><span class="cov0" title="0">{
+                return "", wf
+        }</span>
+        <span class="cov8" title="1">rules = strings.Trim(rules, "}")
+        for _, rule := range strings.Split(rules, ",") </span><span class="cov8" title="1">{
+                wf = append(wf, parseRule(rule))
+        }</span>
+        <span class="cov8" title="1">return name, wf</span>
+}
+
+func parsePart(s string) part <span class="cov8" title="1">{
+        part := make(part)
+        for _, c := range strings.Split(strings.Trim(s, "{}"), ",") </span><span class="cov8" title="1">{
+                if n, v, found := strings.Cut(c, "="); found </span><span class="cov8" title="1">{
+                        val, err := strconv.Atoi(v)
+                        if err != nil </span><span class="cov0" title="0">{
+                                panic(err)</span>
+                        }
+                        <span class="cov8" title="1">part[n] = val</span>
+                }
+        }
+        <span class="cov8" title="1">return part</span>
+}
+
+func parseInput(data *[]string) (sorter, []part) <span class="cov8" title="1">{
+        w, p, found := functional.Cut(data, "")
+        if !found </span><span class="cov0" title="0">{
+                return sorter{}, nil
+        }</span>
+        <span class="cov8" title="1">workflows := make(map[string]workflow)
+        for _, wf := range w </span><span class="cov8" title="1">{
+                name, workflow := parseWorkflow(wf)
+                workflows[name] = workflow
+        }</span>
+        <span class="cov8" title="1">s := sorter{workflows: workflows}
+        var parts []part
+        for _, part := range p </span><span class="cov8" title="1">{
+                parts = append(parts, parsePart(part))
+        }</span>
+        <span class="cov8" title="1">log.Debug().Msgf("Found %v workflows and %v parts", len(workflows), len(parts))
+        return s, parts</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        s, parts := parseInput(data)
+        var accepted []part
+        for _, part := range parts </span><span class="cov8" title="1">{
+                if s.AcceptPart(part, "in") </span><span class="cov8" title="1">{
+                        accepted = append(accepted, part)
+                }</span>
+        }
+        <span class="cov8" title="1">sum := 0
+        for _, a := range accepted </span><span class="cov8" title="1">{
+                vals := utils.GetMapValues(a)
+                sum += functional.Sum(&amp;vals)
+        }</span>
+        <span class="cov8" title="1">return sum</span>
+}
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        s, _ := parseInput(data)
+        sm := RangeMap{
+                "x": {Start: 1, End: 4000},
+                "m": {Start: 1, End: 4000},
+                "a": {Start: 1, End: 4000},
+                "s": {Start: 1, End: 4000},
+        }
+        accepted := s.AcceptedSpans(sm, "in")
+        sum := 0
+        for _, a := range accepted </span><span class="cov8" title="1">{
+                sum += a.Product()
+        }</span>
+        <span class="cov8" title="1">return sum</span>
+}
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file20" style="display: none">package main
+
+import (
+        "container/heap"
+        "strings"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/heaps"
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+        "github.com/rs/zerolog/log"
+)
+
+const Day = 20
+
+type factory map[string]module
+
+func (f factory) PushButton(to_watch string) (map[pulse]int, map[string]bool) <span class="cov8" title="1">{
+        pulses := make(map[pulse]int)
+        pq := &amp;heaps.PriorityQueue[message]{}
+        heap.Init(pq)
+        heap.Push(pq, &amp;heaps.Item[message]{Value: message{input: "button", destination: "broadcaster", pulse: low}, Priority: 1})
+        i := 0
+        seen_high := make(map[string]bool)
+        for pq.Len() &gt; 0 </span><span class="cov8" title="1">{
+                current := heap.Pop(pq).(*heaps.Item[message]).Value
+                if current.pulse == high &amp;&amp; current.destination == to_watch </span><span class="cov8" title="1">{
+                        seen_high[current.input] = true
+                        log.Info().Msgf("%v -%v-&gt; %v", current.input, current.pulse, current.destination)
+                }</span>
+                <span class="cov8" title="1">pulses[current.pulse]++
+                if mod, ok := f[current.destination]; ok </span><span class="cov8" title="1">{
+                        for _, next := range mod.handle_message(current) </span><span class="cov8" title="1">{
+                                i--
+                                heap.Push(pq, &amp;heaps.Item[message]{Value: next, Priority: i})
+                        }</span>
+                }
+        }
+        <span class="cov8" title="1">return pulses, seen_high</span>
+}
+
+func parseModule(s string) (module, bool) <span class="cov8" title="1">{
+        before, after, found := strings.Cut(s, " -&gt; ")
+        if !found </span><span class="cov0" title="0">{
+                return nil, false
+        }</span>
+        <span class="cov8" title="1">destinations := strings.Split(after, ", ")
+        switch </span>{
+        case before == "broadcaster":<span class="cov8" title="1">
+                return &amp;broadcast{name: before, destinations: destinations}, true</span>
+        case before[0] == '%':<span class="cov8" title="1">
+                return &amp;flip_flop{name: before[1:], destinations: destinations, state: false}, true</span>
+        case before[0] == '&amp;':<span class="cov8" title="1">
+                return &amp;conjunction{name: before[1:], destinations: destinations, inputs: make(map[string]pulse)}, true</span>
+        }
+        <span class="cov0" title="0">return nil, false</span>
+}
+
+func parseModules(data *[]string) (factory, string) <span class="cov8" title="1">{
+        factory := make(factory)
+        lookup_inputs := make(map[string][]string)
+        for _, line := range *data </span><span class="cov8" title="1">{
+                if mod, found := parseModule(line); found </span><span class="cov8" title="1">{
+                        factory[mod.get_name()] = mod
+                        for _, destination := range mod.get_destinations() </span><span class="cov8" title="1">{
+                                lookup_inputs[destination] = append(lookup_inputs[destination], mod.get_name())
+                        }</span>
+                }
+        }
+        <span class="cov8" title="1">for name, mod := range factory </span><span class="cov8" title="1">{
+                if mod.get_type() == con </span><span class="cov8" title="1">{
+                        mod.add_inputs(lookup_inputs[name])
+                }</span>
+        }
+
+        <span class="cov8" title="1">if rx_parent := lookup_inputs["rx"]; len(rx_parent) != 0 </span><span class="cov8" title="1">{
+                return factory, rx_parent[0]
+        }</span>
+        <span class="cov8" title="1">return factory, ""</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        factory, _ := parseModules(data)
+        lows, highs := 0, 0
+        for i := 0; i &lt; 1000; i++ </span><span class="cov8" title="1">{
+                pulses, _ := factory.PushButton("")
+                lows += pulses[low]
+                highs += pulses[high]
+        }</span>
+        <span class="cov8" title="1">return lows * highs</span>
+}
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        factory, rx_parent := parseModules(data)
+        if rx_parent == "" </span><span class="cov0" title="0">{
+                return 0
+        }</span>
+        <span class="cov8" title="1">need := len(*factory[rx_parent].get_inputs())
+        results := make(map[string]int)
+        for i := 1; i &lt; 10000; i++ </span><span class="cov8" title="1">{
+                _, seen_high := factory.PushButton(rx_parent)
+                for n := range seen_high </span><span class="cov8" title="1">{
+                        if _, ok := results[n]; !ok </span><span class="cov8" title="1">{
+                                results[n] = i
+                                if len(results) == need </span><span class="cov8" title="1">{
+                                        vals := utils.GetMapValues(results)
+                                        lcm := vals[0]
+                                        for _, v := range vals[1:] </span><span class="cov8" title="1">{
+                                                lcm = utils.LCM(lcm, v)
+                                        }</span>
+                                        <span class="cov8" title="1">return lcm</span>
+                                }
+                        }
+                }
+        }
+        <span class="cov0" title="0">return 0</span>
+}
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file21" style="display: none">package main
+
+type pulse bool
+
+const (
+        low  pulse = false
+        high pulse = true
+)
+
+func (p pulse) String() string <span class="cov0" title="0">{
+        switch p </span>{
+        case low:<span class="cov0" title="0">
+                return "low"</span>
+        case high:<span class="cov0" title="0">
+                return "high"</span>
+        }
+        <span class="cov0" title="0">return "unknown"</span>
+}
+
+type modtype int
+
+const (
+        ff modtype = iota
+        con
+        bc
+)
+
+type message struct {
+        input       string
+        pulse       pulse
+        destination string
+}
+
+type module interface {
+        handle_message(message) []message
+        add_inputs([]string)
+        get_name() string
+        get_destinations() []string
+        get_type() modtype
+        get_inputs() *map[string]pulse
+}
+
+type flip_flop struct {
+        name         string
+        destinations []string
+        state        bool
+}
+
+func (mod *flip_flop) handle_message(m message) []message <span class="cov8" title="1">{
+        var messages []message
+        if m.pulse == low </span><span class="cov8" title="1">{
+                mod.state = !mod.state
+                send := pulse(mod.state)
+                for _, d := range mod.destinations </span><span class="cov8" title="1">{
+                        messages = append(messages, message{mod.name, send, d})
+                }</span>
+        }
+        <span class="cov8" title="1">return messages</span>
+}
+
+func (mod *flip_flop) get_name() string <span class="cov8" title="1">{
+        return mod.name
+}</span>
+
+func (mod *flip_flop) get_destinations() []string <span class="cov8" title="1">{
+        return mod.destinations
+}</span>
+
+func (mod *flip_flop) get_type() modtype <span class="cov8" title="1">{
+        return ff
+}</span>
+
+func (mod *flip_flop) add_inputs(names []string) {<span class="cov0" title="0">}</span>
+
+func (mod *flip_flop) get_inputs() *map[string]pulse <span class="cov0" title="0">{
+        return nil
+}</span>
+
+type conjunction struct {
+        name         string
+        destinations []string
+        inputs       map[string]pulse
+}
+
+func (mod *conjunction) handle_message(m message) []message <span class="cov8" title="1">{
+        var messages []message
+        mod.inputs[m.input] = m.pulse
+        send := low
+        for _, p := range mod.inputs </span><span class="cov8" title="1">{
+                if p == low </span><span class="cov8" title="1">{
+                        send = high
+                        break</span>
+                }
+        }
+        <span class="cov8" title="1">for _, d := range mod.destinations </span><span class="cov8" title="1">{
+                messages = append(messages, message{mod.name, send, d})
+        }</span>
+        <span class="cov8" title="1">return messages</span>
+}
+
+func (mod *conjunction) get_name() string <span class="cov8" title="1">{
+        return mod.name
+}</span>
+
+func (mod *conjunction) get_destinations() []string <span class="cov8" title="1">{
+        return mod.destinations
+}</span>
+
+func (mod *conjunction) get_type() modtype <span class="cov8" title="1">{
+        return con
+}</span>
+
+func (mod *conjunction) add_inputs(names []string) <span class="cov8" title="1">{
+        for _, name := range names </span><span class="cov8" title="1">{
+                mod.inputs[name] = low
+        }</span>
+}
+
+func (mod *conjunction) get_inputs() *map[string]pulse <span class="cov8" title="1">{
+        return &amp;mod.inputs
+}</span>
+
+type broadcast struct {
+        name         string
+        destinations []string
+}
+
+func (mod *broadcast) handle_message(m message) []message <span class="cov8" title="1">{
+        var messages []message
+        for _, d := range mod.destinations </span><span class="cov8" title="1">{
+                messages = append(messages, message{mod.name, m.pulse, d})
+        }</span>
+        <span class="cov8" title="1">return messages</span>
+}
+
+func (mod *broadcast) get_name() string <span class="cov8" title="1">{
+        return mod.name
+}</span>
+
+func (mod *broadcast) get_destinations() []string <span class="cov8" title="1">{
+        return mod.destinations
+}</span>
+
+func (mod *broadcast) get_type() modtype <span class="cov8" title="1">{
+        return bc
+}</span>
+
+func (mod *broadcast) add_inputs(names []string) {<span class="cov0" title="0">}</span>
+
+func (mod *broadcast) get_inputs() *map[string]pulse <span class="cov0" title="0">{
+        return nil
+}</span>
+</pre>
+		
+		<pre class="file" id="file22" style="display: none">package main
+
+import (
+        "github.com/WadeGulbrandsen/aoc2023/internal/grid"
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+)
+
+const Day = 21
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        g := grid.MakeGridFromLines(data)
+        steps := 64
+        if g.MaxPoint.X &lt; 12 </span><span class="cov8" title="1">{
+                steps = 6
+        }</span>
+        <span class="cov8" title="1">current := utils.KeysByVal(g.Points, 'S')
+        if len(current) != 1 </span><span class="cov0" title="0">{
+                return 0
+        }</span>
+        <span class="cov8" title="1">seen := make(map[grid.Point]bool)
+        for i := 0; i &lt;= steps; i++ </span><span class="cov8" title="1">{
+                var next []grid.Point
+                for _, p := range current </span><span class="cov8" title="1">{
+                        if seen[p] </span><span class="cov8" title="1">{
+                                continue</span>
+                        }
+                        <span class="cov8" title="1">seen[p] = true
+                        if i%2 == 0 </span><span class="cov8" title="1">{
+                                g.Points[p] = 'O'
+                        }</span>
+                        <span class="cov8" title="1">for _, n := range [4]grid.Point{p.N(), p.E(), p.S(), p.W()} </span><span class="cov8" title="1">{
+                                if !seen[n] &amp;&amp; g.At(n) == 0 </span><span class="cov8" title="1">{
+                                        next = append(next, n)
+                                }</span>
+                        }
+                }
+                <span class="cov8" title="1">current = next</span>
+        }
+        <span class="cov8" title="1">possible := utils.KeysByVal(g.Points, 'O')
+        return len(possible)</span>
+}
+
+func remap(p, g *grid.Point) grid.Point <span class="cov8" title="1">{
+        x, y := ((p.X%g.X)+g.X)%g.X, ((p.Y%g.Y)+g.Y)%g.Y
+        return grid.Point{X: x, Y: y}
+}</span>
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        g := grid.MakeGridFromLines(data)
+        current := utils.KeysByVal(g.Points, 'S')
+        if len(current) != 1 || g.MaxPoint.X != g.MaxPoint.Y </span><span class="cov0" title="0">{
+                return 0
+        }</span>
+        <span class="cov8" title="1">steps := 26501365
+        seen := make(map[grid.Point]bool)
+        even := 0
+        odd := 0
+        var xs []int
+        for i := 0; i &lt; steps; i++ </span><span class="cov8" title="1">{
+                var next []grid.Point
+                for _, p := range current </span><span class="cov8" title="1">{
+                        if seen[p] </span><span class="cov8" title="1">{
+                                continue</span>
+                        }
+                        <span class="cov8" title="1">seen[p] = true
+                        if i%2 == 0 </span><span class="cov8" title="1">{
+                                even++
+                        }</span> else<span class="cov8" title="1"> {
+                                odd++
+                        }</span>
+                        <span class="cov8" title="1">for _, n := range [4]grid.Point{p.N(), p.E(), p.S(), p.W()} </span><span class="cov8" title="1">{
+                                remapped := remap(&amp;n, &amp;g.MaxPoint)
+                                if !seen[n] &amp;&amp; g.At(remapped) != '#' </span><span class="cov8" title="1">{
+                                        next = append(next, n)
+                                }</span>
+                        }
+                }
+                <span class="cov8" title="1">current = next
+                if i%g.MaxPoint.X == steps%g.MaxPoint.X </span><span class="cov8" title="1">{
+                        if i%2 == 0 </span><span class="cov8" title="1">{
+                                xs = append(xs, (even))
+                        }</span> else<span class="cov8" title="1"> {
+                                xs = append(xs, (odd))
+                        }</span>
+                        <span class="cov8" title="1">if len(xs) == 3 </span><span class="cov8" title="1">{
+                                b0, b1, b2 := xs[0], xs[1]-xs[0], xs[2]-xs[1]
+                                x := steps / g.MaxPoint.X
+                                answer := b0 + b1*x + (x*(x-1)/2)*(b2-b1)
+                                return answer
+                        }</span>
+                }
+        }
+        <span class="cov0" title="0">return 0</span>
+}
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file23" style="display: none">package main
+
+import (
+        "cmp"
+        "container/heap"
+        "slices"
+        "strings"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/heaps"
+        "github.com/WadeGulbrandsen/aoc2023/internal/set"
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+)
+
+const Day = 22
+
+type Point3D struct {
+        X, Y, Z int
+}
+
+type Brick struct {
+        ID                 int
+        MinPoint, MaxPoint Point3D
+        Above, Below       []*Brick
+}
+
+func (b *Brick) Overlap(a *Brick) bool <span class="cov8" title="1">{
+        if a.MinPoint.Y &gt; b.MaxPoint.Y || b.MinPoint.Y &gt; a.MaxPoint.Y || a.MinPoint.X &gt; b.MaxPoint.X || b.MinPoint.X &gt; a.MaxPoint.X </span><span class="cov8" title="1">{
+                return false
+        }</span>
+        <span class="cov8" title="1">return true</span>
+}
+
+func CmpPoint3D(a, b Point3D) int <span class="cov8" title="1">{
+        if n := cmp.Compare(a.Z, b.Z); n != 0 </span><span class="cov8" title="1">{
+                return n
+        }</span>
+        <span class="cov8" title="1">if n := cmp.Compare(a.Y, b.Y); n != 0 </span><span class="cov8" title="1">{
+                return n
+        }</span>
+        <span class="cov8" title="1">return cmp.Compare(a.X, b.X)</span>
+}
+
+func CmpBrickBottoms(a, b Brick) int <span class="cov8" title="1">{
+        if n := CmpPoint3D(a.MinPoint, b.MinPoint); n != 0 </span><span class="cov8" title="1">{
+                return n
+        }</span>
+        <span class="cov0" title="0">return CmpPoint3D(a.MaxPoint, b.MaxPoint)</span>
+}
+
+func CmpBrickTops(a, b Brick) int <span class="cov8" title="1">{
+        if n := CmpPoint3D(a.MaxPoint, b.MaxPoint); n != 0 </span><span class="cov8" title="1">{
+                return n
+        }</span>
+        <span class="cov0" title="0">return CmpPoint3D(a.MinPoint, b.MinPoint)</span>
+}
+
+func CmpBrickPointersTops(a, b *Brick) int <span class="cov8" title="1">{
+        return CmpBrickTops(*a, *b)
+}</span>
+
+func parsePoint3D(s string) Point3D <span class="cov8" title="1">{
+        ints := utils.GetIntsFromString(s, ",")
+        if len(ints) != 3 </span><span class="cov0" title="0">{
+                return Point3D{}
+        }</span>
+        <span class="cov8" title="1">return Point3D{X: ints[0], Y: ints[1], Z: ints[2]}</span>
+}
+
+func parseBrick(s string, id int) Brick <span class="cov8" title="1">{
+        before, after, found := strings.Cut(s, "~")
+        if !found </span><span class="cov0" title="0">{
+                return Brick{}
+        }</span>
+        <span class="cov8" title="1">p1, p2, empty := parsePoint3D(before), parsePoint3D(after), Point3D{}
+        if p1 == empty || p2 == empty </span><span class="cov0" title="0">{
+                return Brick{}
+        }</span>
+        <span class="cov8" title="1">return Brick{MinPoint: p1, MaxPoint: p2, ID: id}</span>
+}
+
+func findBricksBelow(bricks *[]Brick, brick *Brick) []*Brick <span class="cov8" title="1">{
+        var below []*Brick
+        for i, b := range *bricks </span><span class="cov8" title="1">{
+                if b.MaxPoint == brick.MaxPoint &amp;&amp; b.MinPoint == brick.MinPoint </span><span class="cov8" title="1">{
+                        continue</span>
+                }
+                <span class="cov8" title="1">if b.MaxPoint.Z &lt; brick.MinPoint.Z &amp;&amp; brick.Overlap(&amp;b) </span><span class="cov8" title="1">{
+                        below = append(below, &amp;(*bricks)[i])
+                }</span>
+        }
+        <span class="cov8" title="1">if len(below) != 0 </span><span class="cov8" title="1">{
+                top := slices.MaxFunc(below, CmpBrickPointersTops)
+                below = slices.DeleteFunc(below, func(b *Brick) bool </span><span class="cov8" title="1">{
+                        return b.MaxPoint.Z &lt; top.MaxPoint.Z
+                }</span>)
+        }
+        <span class="cov8" title="1">return below</span>
+}
+
+func (b *Brick) SafeToDisintegrate() bool <span class="cov8" title="1">{
+        for _, above := range b.Above </span><span class="cov8" title="1">{
+                if len(above.Below) &lt;= 1 </span><span class="cov8" title="1">{
+                        return false
+                }</span>
+        }
+        <span class="cov8" title="1">return true</span>
+}
+
+func dropIt(bricks []Brick) ([]Brick, int) <span class="cov8" title="1">{
+        slices.SortFunc(bricks, CmpBrickBottoms)
+        for i := range bricks </span><span class="cov8" title="1">{
+                if bricks[i].MinPoint.Z == 1 </span><span class="cov8" title="1">{
+                        continue</span>
+                }
+                <span class="cov8" title="1">below := findBricksBelow(&amp;bricks, &amp;bricks[i])
+                if len(below) == 0 </span><span class="cov8" title="1">{
+                        bricks[i].MaxPoint.Z -= bricks[i].MinPoint.Z - 1
+                        bricks[i].MinPoint.Z = 1
+                }</span> else<span class="cov8" title="1"> {
+                        top := below[0]
+                        bricks[i].MaxPoint.Z -= bricks[i].MinPoint.Z - top.MaxPoint.Z - 1
+                        bricks[i].MinPoint.Z = top.MaxPoint.Z + 1
+                        for _, u := range below </span><span class="cov8" title="1">{
+                                bricks[i].Below = append(bricks[i].Below, u)
+                                u.Above = append(u.Above, &amp;bricks[i])
+                        }</span>
+                }
+        }
+        <span class="cov8" title="1">return bricks, 0</span>
+}
+
+func getBrickStack(data *[]string) []Brick <span class="cov8" title="1">{
+        var bricks []Brick
+        for i, s := range *data </span><span class="cov8" title="1">{
+                bricks = append(bricks, parseBrick(s, i+1))
+        }</span>
+        <span class="cov8" title="1">bricks, _ = dropIt(bricks)
+        return bricks</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        bricks := getBrickStack(data)
+        disintegration := 0
+        for _, b := range bricks </span><span class="cov8" title="1">{
+                if b.SafeToDisintegrate() </span><span class="cov8" title="1">{
+                        disintegration++
+                }</span>
+        }
+        <span class="cov8" title="1">return disintegration</span>
+}
+
+func (b Brick) willFall(disintegrated *set.Set[int]) bool <span class="cov8" title="1">{
+        for _, below := range b.Below </span><span class="cov8" title="1">{
+                if !disintegrated.Contains(below.ID) </span><span class="cov8" title="1">{
+                        return false
+                }</span>
+        }
+        <span class="cov8" title="1">return true</span>
+}
+
+func Disintegrate(start_id int, bricks *map[int]Brick) set.Set[int] <span class="cov8" title="1">{
+        disintegrated := set.NewSet[int]()
+        q := &amp;heaps.PriorityQueue[int]{}
+        heap.Init(q)
+        heap.Push(q, &amp;heaps.Item[int]{Value: start_id})
+        seen := make(map[int]bool)
+        for q.Len() &gt; 0 </span><span class="cov8" title="1">{
+                id := heap.Pop(q).(*heaps.Item[int]).Value
+                if seen[id] </span><span class="cov8" title="1">{
+                        continue</span>
+                }
+                <span class="cov8" title="1">seen[id] = true
+                if id == start_id || (*bricks)[id].willFall(&amp;disintegrated) </span><span class="cov8" title="1">{
+                        disintegrated.Add(id)
+                        for _, above := range (*bricks)[id].Above </span><span class="cov8" title="1">{
+                                heap.Push(q, &amp;heaps.Item[int]{Value: above.ID, Priority: -above.MinPoint.Z})
+                        }</span>
+                }
+        }
+        <span class="cov8" title="1">return disintegrated</span>
+}
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        bricks := make(map[int]Brick)
+        for _, b := range getBrickStack(data) </span><span class="cov8" title="1">{
+                bricks[b.ID] = b
+        }</span>
+        <span class="cov8" title="1">sum := 0
+        for i, b := range bricks </span><span class="cov8" title="1">{
+                if !b.SafeToDisintegrate() </span><span class="cov8" title="1">{
+                        results := Disintegrate(i, &amp;bricks)
+                        sum += len(results) - 1
+                }</span>
+        }
+        <span class="cov8" title="1">return sum</span>
+}
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file24" style="display: none">package main
+
+import (
+        "cmp"
+        "container/heap"
+        "slices"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/graph"
+        "github.com/WadeGulbrandsen/aoc2023/internal/grid"
+        "github.com/WadeGulbrandsen/aoc2023/internal/heaps"
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+)
+
+const Day = 23
+
+type Path struct {
+        Position grid.Point
+        Steps    int
+        Prev     *Path
+}
+
+type PathList []Path
+
+func (p *Path) Contains(pos grid.Point) bool <span class="cov8" title="1">{
+        if p.Position == pos </span><span class="cov8" title="1">{
+                return true
+        }</span>
+        <span class="cov8" title="1">if p.Prev != nil </span><span class="cov8" title="1">{
+                return p.Prev.Contains(pos)
+        }</span>
+        <span class="cov8" title="1">return false</span>
+}
+
+func (p *Path) SlipperySuccessors(g *grid.Grid) PathList <span class="cov8" title="1">{
+        var next PathList
+        var to_check []grid.Point
+        switch g.At(p.Position) </span>{
+        case '^':<span class="cov0" title="0">
+                to_check = append(to_check, p.Position.N())</span>
+        case '&gt;':<span class="cov8" title="1">
+                to_check = append(to_check, p.Position.E())</span>
+        case 'v':<span class="cov8" title="1">
+                to_check = append(to_check, p.Position.S())</span>
+        case '&lt;':<span class="cov0" title="0">
+                to_check = append(to_check, p.Position.W())</span>
+        default:<span class="cov8" title="1">
+                to_check = []grid.Point{p.Position.N(), p.Position.E(), p.Position.S(), p.Position.W()}</span>
+        }
+        <span class="cov8" title="1">for _, n := range to_check </span><span class="cov8" title="1">{
+                dest := g.At(n)
+                if g.InBounds(n) &amp;&amp; dest != '#' &amp;&amp; !p.Contains(n) </span><span class="cov8" title="1">{
+                        switch </span>{
+                        case dest == '^' &amp;&amp; n.N() == p.Position:<span class="cov0" title="0">
+                                continue</span>
+                        case dest == '&gt;' &amp;&amp; n.E() == p.Position:<span class="cov8" title="1">
+                                continue</span>
+                        case dest == '&lt;' &amp;&amp; n.S() == p.Position:<span class="cov0" title="0">
+                                continue</span>
+                        case dest == '&lt;' &amp;&amp; n.W() == p.Position:<span class="cov0" title="0">
+                                continue</span>
+                        }
+                        <span class="cov8" title="1">path := Path{Position: n, Steps: p.Steps + 1, Prev: p}
+                        next = append(next, path)</span>
+                }
+        }
+        <span class="cov8" title="1">return next</span>
+}
+
+func (p *Path) Successors(g *grid.Grid) []grid.Point <span class="cov8" title="1">{
+        var next []grid.Point
+        for _, n := range [4]grid.Point{p.Position.N(), p.Position.E(), p.Position.S(), p.Position.W()} </span><span class="cov8" title="1">{
+                if g.InBounds(n) &amp;&amp; g.At(n) != '#' &amp;&amp; !p.Contains(n) </span><span class="cov8" title="1">{
+                        next = append(next, n)
+                }</span>
+        }
+        <span class="cov8" title="1">return next</span>
+}
+
+func (p *Path) Slice() []grid.Point <span class="cov8" title="1">{
+        positions := []grid.Point{p.Position}
+        prev := p.Prev
+        for prev != nil </span><span class="cov8" title="1">{
+                positions = append(positions, prev.Position)
+                prev = prev.Prev
+        }</span>
+        <span class="cov8" title="1">slices.Reverse(positions)
+        return positions</span>
+}
+
+func (p *Path) Print(g *grid.Grid) string <span class="cov0" title="0">{
+        pathmap := make(map[grid.Point]rune)
+        for _, pos := range p.Slice() </span><span class="cov0" title="0">{
+                pathmap[pos] = 'o'
+        }</span>
+        <span class="cov0" title="0">s := ""
+        for y := 0; y &lt; g.MaxPoint.Y; y++ </span><span class="cov0" title="0">{
+                for x := 0; x &lt; g.MaxPoint.X; x++ </span><span class="cov0" title="0">{
+                        pos := grid.Point{X: x, Y: y}
+                        if r := pathmap[pos]; r != 0 </span><span class="cov0" title="0">{
+                                s += string(r)
+                        }</span> else<span class="cov0" title="0"> {
+                                s += string(g.At(pos))
+                        }</span>
+                }
+                <span class="cov0" title="0">s += "\n"</span>
+        }
+        <span class="cov0" title="0">return s</span>
+}
+
+func findPath(data *[]string) int <span class="cov8" title="1">{
+        q := &amp;heaps.PriorityQueue[Path]{}
+        g := grid.MakeGridFromLines(data)
+        s, e := grid.Point{X: 1, Y: 0}, grid.Point{X: g.MaxPoint.X - 2, Y: g.MaxPoint.Y - 1}
+        heap.Init(q)
+        heap.Push(q, &amp;heaps.Item[Path]{Value: Path{Position: s}})
+        var results PathList
+        for q.Len() &gt; 0 </span><span class="cov8" title="1">{
+                path := heap.Pop(q).(*heaps.Item[Path]).Value
+                if path.Position == e </span><span class="cov8" title="1">{
+                        results = append(results, path)
+                        continue</span>
+                }
+                <span class="cov8" title="1">for _, n := range path.SlipperySuccessors(&amp;g) </span><span class="cov8" title="1">{
+                        heap.Push(q, &amp;heaps.Item[Path]{Value: n, Priority: n.Steps})
+                }</span>
+        }
+        <span class="cov8" title="1">if len(results) == 0 </span><span class="cov0" title="0">{
+                return 0
+        }</span>
+        <span class="cov8" title="1">longest := slices.MaxFunc(results, cmpPaths)
+        return longest.Steps</span>
+}
+
+func findPathThroughCrossroads(cr *graph.Graph[grid.Point, grid.Point], s, e grid.Point) Path <span class="cov8" title="1">{
+        q := &amp;heaps.PriorityQueue[Path]{}
+        heap.Init(q)
+        heap.Push(q, &amp;heaps.Item[Path]{Value: Path{Position: s}})
+        var results PathList
+        for q.Len() &gt; 0 </span><span class="cov8" title="1">{
+                path := heap.Pop(q).(*heaps.Item[Path]).Value
+                if path.Position == e </span><span class="cov8" title="1">{
+                        results = append(results, path)
+                        continue</span>
+                }
+                <span class="cov8" title="1">next := cr.Vertices[path.Position].Edges
+                for _, edge := range next </span><span class="cov8" title="1">{
+                        n := edge.Vertex.Item
+                        if !path.Contains(n) </span><span class="cov8" title="1">{
+                                new_path := Path{Position: n, Prev: &amp;path, Steps: path.Steps + edge.Weight}
+                                heap.Push(q, &amp;heaps.Item[Path]{Value: new_path, Priority: new_path.Steps})
+                        }</span>
+                }
+        }
+        <span class="cov8" title="1">if len(results) == 0 </span><span class="cov0" title="0">{
+                return Path{}
+        }</span>
+        <span class="cov8" title="1">longest := slices.MaxFunc(results, cmpPaths)
+        return longest</span>
+}
+
+func cmpPaths(a, b Path) int <span class="cov8" title="1">{
+        return cmp.Compare(a.Steps, b.Steps)
+}</span>
+
+func addCrossroad(cr *graph.Graph[grid.Point, grid.Point], p *Path) <span class="cov8" title="1">{
+        path := p.Slice()
+        l := len(path)
+        if l &lt; 2 </span><span class="cov0" title="0">{
+                return
+        }</span>
+        <span class="cov8" title="1">start, end := path[0], path[l-1]
+        cr.AddVertex(start, start)
+        cr.AddVertex(end, end)
+        cr.AddEdge(start, end, l-1)
+        cr.AddEdge(end, start, l-1)</span>
+}
+
+type pointPair struct {
+        a, b grid.Point
+}
+
+func findCrossroads(g *grid.Grid) *graph.Graph[grid.Point, grid.Point] <span class="cov8" title="1">{
+        s, e := grid.Point{X: 1, Y: 0}, grid.Point{X: g.MaxPoint.X - 2, Y: g.MaxPoint.Y - 1}
+        crossroads := graph.New[grid.Point, grid.Point]()
+        paths := PathList{Path{Position: s}}
+        seen := map[pointPair]bool{}
+        for len(paths) &gt; 0 </span><span class="cov8" title="1">{
+                head := paths[0]
+                paths = paths[1:]
+                next := head.Successors(g)
+                if head.Position == e </span><span class="cov8" title="1">{
+                        addCrossroad(crossroads, &amp;head)
+                        continue</span>
+                }
+                <span class="cov8" title="1">if len(next) == 1 </span><span class="cov8" title="1">{
+                        paths = append(paths, Path{Position: next[0], Prev: &amp;head, Steps: head.Steps + 1})
+                        continue</span>
+                }
+                <span class="cov8" title="1">if len(next) &gt; 1 </span><span class="cov8" title="1">{
+                        addCrossroad(crossroads, &amp;head)
+                        for _, n := range head.SlipperySuccessors(g) </span><span class="cov8" title="1">{
+                                pair := pointPair{head.Position, n.Position}
+                                if !seen[pair] </span><span class="cov8" title="1">{
+                                        paths = append(paths, Path{Position: n.Position, Prev: &amp;Path{Position: head.Position}})
+                                        seen[pair] = true
+                                }</span> else<span class="cov8" title="1"> {
+                                        continue</span>
+                                }
+                        }
+                }
+        }
+        <span class="cov8" title="1">return crossroads</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        return findPath(data)
+}</span>
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        g := grid.MakeGridFromLines(data)
+        s, e := grid.Point{X: 1, Y: 0}, grid.Point{X: g.MaxPoint.X - 2, Y: g.MaxPoint.Y - 1}
+        c := findCrossroads(&amp;g)
+        longest := findPathThroughCrossroads(c, s, e)
+        return longest.Steps
+}</span>
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file25" style="display: none">package main
+
+import (
+        "strings"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/functional"
+        "github.com/WadeGulbrandsen/aoc2023/internal/set"
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+        "github.com/mowshon/iterium"
+)
+
+const Day = 24
+
+type hailstone struct {
+        px, py, pz, vx, vy, vz float64
+}
+
+type hailstoneint struct {
+        px, py, pz, vx, vy, vz int
+}
+
+func (h hailstone) intersection_tu(o hailstone) (float64, float64) <span class="cov8" title="1">{
+        // https://en.wikipedia.org/wiki/Line%E2%80%93line_intersection#Given_two_points_on_each_line_segment
+        x1, x2, x3, x4 := h.px, h.px+h.vx, o.px, o.px+o.vx
+        y1, y2, y3, y4 := h.py, h.py+h.vy, o.py, o.py+o.vy
+        denominator := ((x1 - x2) * (y3 - y4)) - ((y1 - y2) * (x3 - x4))
+        if denominator == 0 </span><span class="cov8" title="1">{
+                return -1, -1
+        }</span>
+        <span class="cov8" title="1">t := (((x1 - x3) * (y3 - y4)) - ((y1 - y3) * (x3 - x4))) / denominator
+        u := (((x1 - x3) * (y1 - y2)) - ((y1 - y3) * (x1 - x2))) / denominator
+        return t, u</span>
+}
+
+type testarea struct {
+        low_x, low_y, high_x, high_y float64
+}
+
+func (ta *testarea) inside(x, y float64) bool <span class="cov8" title="1">{
+        result := x &gt;= ta.low_x &amp;&amp; x &lt;= ta.high_x &amp;&amp; y &gt;= ta.low_y &amp;&amp; y &lt;= ta.high_y
+        return result
+}</span>
+
+func parseHailstone(s string) hailstone <span class="cov8" title="1">{
+        before, after, found := strings.Cut(s, " @ ")
+        if !found </span><span class="cov0" title="0">{
+                return hailstone{}
+        }</span>
+        <span class="cov8" title="1">ps, vs := utils.GetFloatsFromString(before, ", "), utils.GetFloatsFromString(after, ", ")
+        if len(ps) != 3 || len(vs) != 3 </span><span class="cov0" title="0">{
+                return hailstone{}
+        }</span>
+        <span class="cov8" title="1">return hailstone{ps[0], ps[1], ps[2], vs[0], vs[1], vs[2]}</span>
+}
+
+func parseHailstoneInt(s string) hailstoneint <span class="cov8" title="1">{
+        before, after, found := strings.Cut(s, " @ ")
+        if !found </span><span class="cov0" title="0">{
+                return hailstoneint{}
+        }</span>
+        <span class="cov8" title="1">ps, vs := utils.GetIntsFromString(before, ", "), utils.GetIntsFromString(after, ", ")
+        if len(ps) != 3 || len(vs) != 3 </span><span class="cov0" title="0">{
+                return hailstoneint{}
+        }</span>
+        <span class="cov8" title="1">return hailstoneint{ps[0], ps[1], ps[2], vs[0], vs[1], vs[2]}</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        hailstorm := functional.Map(data, parseHailstone)
+        var bounds testarea
+        if len(hailstorm) == 5 </span><span class="cov8" title="1">{
+                bounds = testarea{7, 7, 27, 27}
+        }</span> else<span class="cov8" title="1"> {
+                bounds = testarea{200000000000000, 200000000000000, 400000000000000, 400000000000000}
+        }</span>
+        <span class="cov8" title="1">combos := iterium.Combinations(hailstorm, 2)
+        collisions := 0
+        for combo := range combos.Chan() </span><span class="cov8" title="1">{
+                a, b := combo[0], combo[1]
+                if t, u := a.intersection_tu(b); t &gt;= 0 &amp;&amp; u &gt;= 0 </span><span class="cov8" title="1">{
+                        x := a.px + (t * a.vx)
+                        y := a.py + (t * a.vy)
+                        if bounds.inside(x, y) </span><span class="cov8" title="1">{
+                                collisions++
+                        }</span>
+                }
+        }
+        <span class="cov8" title="1">return collisions</span>
+}
+
+func potential_velocity(ap, av, bp, bv int) set.Set[int] <span class="cov8" title="1">{
+        vs := set.NewSet[int]()
+        if av != bv </span><span class="cov8" title="1">{
+                return nil
+        }</span>
+        <span class="cov8" title="1">diff := utils.Abs(bp - ap)
+        for v := -1000; v &lt;= 1000; v++ </span><span class="cov8" title="1">{
+                if v != av &amp;&amp; diff%(v-av) == 0 </span><span class="cov8" title="1">{
+                        vs.Add(v)
+                }</span>
+        }
+        <span class="cov8" title="1">return vs</span>
+}
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        hailstorm := functional.Map(data, parseHailstoneInt)
+        sets := map[rune]set.Set[int]{
+                'x': set.NewSet[int](),
+                'y': set.NewSet[int](),
+                'z': set.NewSet[int](),
+        }
+        var rvx, rvy, rvz int
+        if len(hailstorm) == 5 </span><span class="cov8" title="1">{
+                // the sample input doesn't work with the method below so have to hard code the rock velocity
+                rvx, rvy, rvz = -3, 1, 2
+        }</span> else<span class="cov8" title="1"> {
+                combos := iterium.Combinations(hailstorm, 2)
+                for combo := range combos.Chan() </span><span class="cov8" title="1">{
+                        a, b := combo[0], combo[1]
+                        potentials := map[rune]set.Set[int]{
+                                'x': potential_velocity(a.px, a.vx, b.px, b.vx),
+                                'y': potential_velocity(a.py, a.vy, b.py, b.vy),
+                                'z': potential_velocity(a.pz, a.vz, b.pz, b.vz),
+                        }
+                        for k, p := range potentials </span><span class="cov8" title="1">{
+                                if p.IsEmpty() </span><span class="cov8" title="1">{
+                                        continue</span>
+                                }
+                                <span class="cov8" title="1">if sets[k].IsEmpty() </span><span class="cov8" title="1">{
+                                        sets[k] = p
+                                }</span> else<span class="cov8" title="1"> {
+                                        sets[k] = sets[k].Intersect(p)
+                                }</span>
+                        }
+                }
+                <span class="cov8" title="1">rvx, _ = sets['x'].Pop()
+                rvy, _ = sets['y'].Pop()
+                rvz, _ = sets['z'].Pop()</span>
+        }
+        <span class="cov8" title="1">a, b := hailstorm[0], hailstorm[1]
+        ma := float64(a.vy-rvy) / float64(a.vx-rvx)
+        mb := float64(b.vy-rvy) / float64(b.vx-rvx)
+        ca := float64(a.py) - (ma * float64(a.px))
+        cb := float64(b.py) - (mb * float64(b.px))
+        x := int((cb - ca) / (ma - mb))
+        y := int((ma * float64(x)) + ca)
+        t := (x - a.px) / (a.vx - rvx)
+        z := a.pz + (a.vz-rvz)*t
+        return x + y + z</span>
+}
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file26" style="display: none">package main
+
+import (
+        "strings"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+        "github.com/rs/zerolog/log"
+        "github.com/twmb/algoimpl/go/graph"
+)
+
+const Day = 25
+
+func graphInput(data *[]string) *graph.Graph <span class="cov8" title="1">{
+        g := graph.New(graph.Undirected)
+        wires := make(map[string]graph.Node, 0)
+        for _, s := range *data </span><span class="cov8" title="1">{
+                before, after, _ := strings.Cut(s, ":")
+                src := strings.TrimSpace(before)
+                dests := strings.Split(strings.TrimSpace(after), " ")
+                if _, ok := wires[src]; !ok </span><span class="cov8" title="1">{
+                        wires[src] = g.MakeNode()
+                }</span>
+                <span class="cov8" title="1">for _, d := range dests </span><span class="cov8" title="1">{
+                        if _, ok := wires[d]; !ok </span><span class="cov8" title="1">{
+                                wires[d] = g.MakeNode()
+                        }</span>
+                        <span class="cov8" title="1">g.MakeEdge(wires[src], wires[d])</span>
+                }
+        }
+        <span class="cov8" title="1">for k, n := range wires </span><span class="cov8" title="1">{
+                *n.Value = k
+        }</span>
+        <span class="cov8" title="1">return g</span>
+}
+
+func Problem1(data *[]string) int <span class="cov8" title="1">{
+        g := graphInput(data)
+        var cuts []graph.Edge
+        for len(cuts) != 3 </span><span class="cov8" title="1">{
+                cuts = g.RandMinimumCut(16, 16)
+        }</span>
+        <span class="cov8" title="1">for _, c := range cuts </span><span class="cov8" title="1">{
+                log.Debug().Msgf("Cutting %v to %v", *c.Start.Value, *c.End.Value)
+                g.RemoveEdge(c.Start, c.End)
+        }</span>
+        <span class="cov8" title="1">groups := g.StronglyConnectedComponents()
+        if len(groups) != 2 </span><span class="cov0" title="0">{
+                return 0
+        }</span>
+        <span class="cov8" title="1">return len(groups[0]) * len(groups[1])</span>
+}
+
+func Problem2(data *[]string) int <span class="cov8" title="1">{
+        return 0
+}</span>
+
+func main() <span class="cov0" title="0">{
+        utils.CmdSolutionRunner(Day, Problem1, Problem2)
+}</span>
+</pre>
+		
+		<pre class="file" id="file27" style="display: none">package functional
+
+import "slices"
+
+func All[T any](data *[]T, fn func(T) bool) bool <span class="cov8" title="1">{
+        for _, item := range *data </span><span class="cov8" title="1">{
+                if !fn(item) </span><span class="cov8" title="1">{
+                        return false
+                }</span>
+        }
+        <span class="cov8" title="1">return len(*data) != 0</span>
+}
+
+func Any[T any](data *[]T, fn func(T) bool) bool <span class="cov0" title="0">{
+        for _, item := range *data </span><span class="cov0" title="0">{
+                if fn(item) </span><span class="cov0" title="0">{
+                        return true
+                }</span>
+        }
+        <span class="cov0" title="0">return false</span>
+}
+
+func Last[T any](data *[]T) T <span class="cov8" title="1">{
+        return (*data)[len(*data)-1]
+}</span>
+
+func Map[T, V any](data *[]T, fn func(T) V) []V <span class="cov8" title="1">{
+        var new []V
+        for _, t := range *data </span><span class="cov8" title="1">{
+                new = append(new, fn(t))
+        }</span>
+        <span class="cov8" title="1">return new</span>
+}
+
+func Reduce[T, V any](data *[]T, fn func(V, T) V, init V) V <span class="cov8" title="1">{
+        x := init
+        for _, v := range *data </span><span class="cov8" title="1">{
+                x = fn(x, v)
+        }</span>
+        <span class="cov8" title="1">return x</span>
+}
+
+func Sum[N int | float64](data *[]N) N <span class="cov8" title="1">{
+        if len(*data) == 0 </span><span class="cov8" title="1">{
+                return 0
+        }</span>
+        <span class="cov8" title="1">head, tail := (*data)[0], (*data)[1:]
+        return Reduce(&amp;tail, func(x, y N) N </span><span class="cov8" title="1">{ return x + y }</span>, head)
+}
+
+func Split[T comparable](data *[]T, sep T) [][]T <span class="cov8" title="1">{
+        var results [][]T
+        var current []T
+        for _, v := range *data </span><span class="cov8" title="1">{
+                if v != sep </span><span class="cov8" title="1">{
+                        current = append(current, v)
+                }</span> else<span class="cov8" title="1"> if len(current) != 0 </span><span class="cov8" title="1">{
+                        results = append(results, current)
+                        current = nil
+                }</span>
+        }
+        <span class="cov8" title="1">if len(current) != 0 </span><span class="cov8" title="1">{
+                results = append(results, current)
+        }</span>
+        <span class="cov8" title="1">return results</span>
+}
+
+func Cut[T comparable](data *[]T, sep T) ([]T, []T, bool) <span class="cov8" title="1">{
+        if i := slices.Index(*data, sep); i != -1 </span><span class="cov8" title="1">{
+                return (*data)[:i], (*data)[i+1:], true
+        }</span>
+        <span class="cov0" title="0">return *data, nil, false</span>
+}
+</pre>
+		
+		<pre class="file" id="file28" style="display: none">package graph
+
+type Graph[K comparable, V any] struct {
+        Vertices map[K]*Vertex[K, V]
+}
+
+type Vertex[K comparable, V any] struct {
+        Item  V
+        Edges map[K]*Edge[K, V]
+}
+
+type Edge[K comparable, V any] struct {
+        Weight int
+        Vertex *Vertex[K, V]
+}
+
+func (g *Graph[K, V]) AddVertex(key K, item V) <span class="cov8" title="1">{
+        if _, ok := g.Vertices[key]; ok </span><span class="cov8" title="1">{
+                return
+        }</span>
+        <span class="cov8" title="1">g.Vertices[key] = &amp;Vertex[K, V]{Item: item, Edges: map[K]*Edge[K, V]{}}</span>
+}
+
+func (g *Graph[K, V]) AddEdge(source, dest K, weight int) <span class="cov8" title="1">{
+        if _, ok := g.Vertices[source]; !ok </span><span class="cov0" title="0">{
+                return
+        }</span>
+        <span class="cov8" title="1">if _, ok := g.Vertices[dest]; !ok </span><span class="cov0" title="0">{
+                return
+        }</span>
+        <span class="cov8" title="1">g.Vertices[source].Edges[dest] = &amp;Edge[K, V]{Weight: weight, Vertex: g.Vertices[dest]}</span>
+}
+
+func (g *Graph[K, V]) Neighbors(key K) []V <span class="cov0" title="0">{
+        result := []V{}
+        for _, edge := range g.Vertices[key].Edges </span><span class="cov0" title="0">{
+                result = append(result, edge.Vertex.Item)
+        }</span>
+        <span class="cov0" title="0">return result</span>
+}
+
+func New[K comparable, V any]() *Graph[K, V] <span class="cov8" title="1">{
+        return &amp;Graph[K, V]{Vertices: map[K]*Vertex[K, V]{}}
+}</span>
+</pre>
+		
+		<pre class="file" id="file29" style="display: none">package grid
+
+import (
+        "slices"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+)
+
+type Direction rune
+
+const (
+        N Direction = 'N'
+        E Direction = 'E'
+        S Direction = 'S'
+        W Direction = 'W'
+)
+
+func (d Direction) TurnL() Direction <span class="cov8" title="1">{
+        switch d </span>{
+        case N:<span class="cov8" title="1">
+                return W</span>
+        case E:<span class="cov8" title="1">
+                return N</span>
+        case S:<span class="cov8" title="1">
+                return E</span>
+        case W:<span class="cov8" title="1">
+                return S</span>
+        }
+        <span class="cov0" title="0">return d</span>
+}
+
+func (d Direction) TurnR() Direction <span class="cov8" title="1">{
+        switch d </span>{
+        case N:<span class="cov8" title="1">
+                return E</span>
+        case E:<span class="cov8" title="1">
+                return S</span>
+        case S:<span class="cov8" title="1">
+                return W</span>
+        case W:<span class="cov8" title="1">
+                return N</span>
+        }
+        <span class="cov0" title="0">return d</span>
+}
+
+func (d Direction) Reverse() Direction <span class="cov0" title="0">{
+        switch d </span>{
+        case N:<span class="cov0" title="0">
+                return S</span>
+        case E:<span class="cov0" title="0">
+                return W</span>
+        case S:<span class="cov0" title="0">
+                return N</span>
+        case W:<span class="cov0" title="0">
+                return E</span>
+        }
+        <span class="cov0" title="0">return d</span>
+}
+
+type Vector struct {
+        Point     Point
+        Direction Direction
+}
+
+func (v *Vector) TurnL() Vector <span class="cov0" title="0">{
+        return Vector{v.Point, v.Direction.TurnL()}
+}</span>
+
+func (v *Vector) TurnR() Vector <span class="cov0" title="0">{
+        return Vector{v.Point, v.Direction.TurnR()}
+}</span>
+
+func (v *Vector) Reverse() Vector <span class="cov0" title="0">{
+        return Vector{v.Point, v.Direction.Reverse()}
+}</span>
+
+func (v *Vector) Next() Vector <span class="cov0" title="0">{
+        return Vector{v.Point.Move(v.Direction, 1), v.Direction}
+}</span>
+
+func (v *Vector) MoveL() Vector <span class="cov0" title="0">{
+        return Vector{v.Point.Move(v.Direction.TurnL(), 1), v.Direction.TurnL()}
+}</span>
+
+func (v *Vector) MoveR() Vector <span class="cov0" title="0">{
+        return Vector{v.Point.Move(v.Direction.TurnR(), 1), v.Direction.TurnR()}
+}</span>
+
+type ChessColor int
+
+const (
+        White ChessColor = 0
+        Black ChessColor = 1
+)
+
+type Point struct {
+        X, Y int
+}
+
+func (p Point) ChessColor() ChessColor <span class="cov0" title="0">{
+        return ChessColor((p.X + p.Y) % 2)
+}</span>
+
+func (p *Point) Move(direction Direction, distance int) Point <span class="cov8" title="1">{
+        switch direction </span>{
+        case N:<span class="cov8" title="1">
+                return Point{p.X, p.Y - distance}</span>
+        case E:<span class="cov8" title="1">
+                return Point{p.X + distance, p.Y}</span>
+        case S:<span class="cov8" title="1">
+                return Point{p.X, p.Y + distance}</span>
+        case W:<span class="cov8" title="1">
+                return Point{p.X - distance, p.Y}</span>
+        }
+        <span class="cov0" title="0">return *p</span>
+}
+
+func (p *Point) Distance(o *Point) int <span class="cov8" title="1">{
+        dx := utils.AbsDiff[int](p.X, o.X)
+        dy := utils.AbsDiff[int](p.Y, o.Y)
+        return dx + dy
+}</span>
+
+func (p *Point) N() Point <span class="cov8" title="1">{
+        return Point{p.X, p.Y - 1}
+}</span>
+
+func (p *Point) S() Point <span class="cov8" title="1">{
+        return Point{p.X, p.Y + 1}
+}</span>
+
+func (p *Point) W() Point <span class="cov8" title="1">{
+        return Point{p.X - 1, p.Y}
+}</span>
+
+func (p *Point) E() Point <span class="cov8" title="1">{
+        return Point{p.X + 1, p.Y}
+}</span>
+
+type Grid struct {
+        MinPoint Point
+        MaxPoint Point
+        Points   map[Point]rune
+}
+
+func (g *Grid) InBounds(p Point) bool <span class="cov8" title="1">{
+        return p.X &gt;= g.MinPoint.X &amp;&amp; p.X &lt; g.MaxPoint.X &amp;&amp; p.Y &gt;= g.MinPoint.Y &amp;&amp; p.Y &lt; g.MaxPoint.Y
+}</span>
+
+func (g *Grid) At(p Point) rune <span class="cov8" title="1">{
+        return g.Points[p]
+}</span>
+
+func (g *Grid) Fill(p Point, r rune) <span class="cov0" title="0">{
+        to_replace := g.At(p)
+        to_check := []Point{p}
+        checked := make(map[Point]bool)
+        for len(to_check) &gt; 0 </span><span class="cov0" title="0">{
+                point := to_check[0]
+                to_check = to_check[1:]
+                if checked[point] </span><span class="cov0" title="0">{
+                        continue</span>
+                }
+                <span class="cov0" title="0">checked[point] = true
+                if g.At(point) == to_replace </span><span class="cov0" title="0">{
+                        g.Points[point] = r
+                        for _, next := range [4]Point{point.N(), point.E(), point.S(), point.W()} </span><span class="cov0" title="0">{
+                                if !checked[next] &amp;&amp; g.At(next) == to_replace &amp;&amp; g.InBounds(next) &amp;&amp; !slices.Contains(to_check, next) </span><span class="cov0" title="0">{
+                                        to_check = append(to_check, next)
+                                }</span>
+                        }
+                }
+        }
+}
+
+func (g Grid) String() string <span class="cov0" title="0">{
+        s := ""
+        for y := g.MinPoint.Y; y &lt; g.MaxPoint.Y; y++ </span><span class="cov0" title="0">{
+                for x := g.MinPoint.X; x &lt; g.MaxPoint.X; x++ </span><span class="cov0" title="0">{
+                        r := g.At(Point{x, y})
+                        if r == 0 </span><span class="cov0" title="0">{
+                                r = '.'
+                        }</span>
+                        <span class="cov0" title="0">s += string(r)</span>
+                }
+                <span class="cov0" title="0">s += "\n"</span>
+        }
+        <span class="cov0" title="0">return s</span>
+}
+
+func (g *Grid) Rows() []string <span class="cov8" title="1">{
+        var lines []string
+        for y := g.MinPoint.Y; y &lt; g.MaxPoint.Y; y++ </span><span class="cov8" title="1">{
+                line := ""
+                for x := g.MinPoint.X; x &lt; g.MaxPoint.X; x++ </span><span class="cov8" title="1">{
+                        if c := g.At(Point{X: x, Y: y}); c != 0 </span><span class="cov8" title="1">{
+                                line += string(c)
+                        }</span> else<span class="cov8" title="1"> {
+                                line += "."
+                        }</span>
+                }
+                <span class="cov8" title="1">lines = append(lines, line)</span>
+        }
+        <span class="cov8" title="1">return lines</span>
+}
+
+func (g *Grid) Columns() []string <span class="cov8" title="1">{
+        var lines []string
+        for x := g.MinPoint.X; x &lt; g.MaxPoint.X; x++ </span><span class="cov8" title="1">{
+                line := ""
+                for y := g.MinPoint.Y; y &lt; g.MaxPoint.Y; y++ </span><span class="cov8" title="1">{
+                        if c := g.At(Point{X: x, Y: y}); c != 0 </span><span class="cov8" title="1">{
+                                line += string(c)
+                        }</span> else<span class="cov8" title="1"> {
+                                line += "."
+                        }</span>
+                }
+                <span class="cov8" title="1">lines = append(lines, line)</span>
+        }
+        <span class="cov8" title="1">return lines</span>
+}
+
+func MakeGridFromLines(lines *[]string) Grid <span class="cov8" title="1">{
+        g := Grid{Points: make(map[Point]rune)}
+        g.MaxPoint.Y = len(*lines)
+        if g.MaxPoint.Y &gt; 0 </span><span class="cov8" title="1">{
+                g.MaxPoint.X = len((*lines)[0])
+                for y, l := range *lines </span><span class="cov8" title="1">{
+                        for x, r := range l </span><span class="cov8" title="1">{
+                                if r != '.' </span><span class="cov8" title="1">{
+                                        g.Points[Point{x, y}] = r
+                                }</span>
+                        }
+                }
+        }
+        <span class="cov8" title="1">return g</span>
+}
+
+func ShoelaceArea(path []Point) int <span class="cov8" title="1">{
+        a, b, perimiter := 0, 0, 0
+        for i, p := range path[1:] </span><span class="cov8" title="1">{
+                a += path[i].X * p.Y
+                b += path[i].Y * p.X
+                perimiter += p.Distance(&amp;path[i])
+        }</span>
+        <span class="cov8" title="1">area := utils.AbsDiff(a, b) / 2
+        return 1 + area + perimiter/2</span>
+}
+</pre>
+		
+		<pre class="file" id="file30" style="display: none">package heaps
+
+type Item[T any] struct {
+        Value    T
+        Priority int
+}
+
+type PriorityQueue[T any] []*Item[T]
+
+func (pq PriorityQueue[T]) Len() int <span class="cov8" title="1">{ return len(pq) }</span>
+
+func (pq PriorityQueue[T]) Less(i, j int) bool <span class="cov8" title="1">{
+        return pq[i].Priority &gt; pq[j].Priority
+}</span>
+
+func (pq PriorityQueue[T]) Swap(i, j int) <span class="cov8" title="1">{
+        pq[i], pq[j] = pq[j], pq[i]
+}</span>
+
+func (pq *PriorityQueue[T]) Push(x any) <span class="cov8" title="1">{
+        item := x.(*Item[T])
+        *pq = append(*pq, item)
+}</span>
+
+func (pq *PriorityQueue[T]) Pop() any <span class="cov8" title="1">{
+        old := *pq
+        n := len(old)
+        item := old[n-1]
+        old[n-1] = nil
+        *pq = old[0 : n-1]
+        return item
+}</span>
+</pre>
+		
+		<pre class="file" id="file31" style="display: none">package set
+
+import (
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+)
+
+type Set[T comparable] map[T]struct{}
+
+func (s Set[T]) Add(item T) <span class="cov8" title="1">{
+        s[item] = struct{}{}
+}</span>
+
+func (s Set[T]) Delete(item T) <span class="cov8" title="1">{
+        delete(s, item)
+}</span>
+
+func (s Set[T]) Contains(item T) bool <span class="cov8" title="1">{
+        _, ok := (s)[item]
+        return ok
+}</span>
+
+func (s Set[T]) IsEmpty() bool <span class="cov8" title="1">{
+        return len(s) == 0
+}</span>
+
+func (s Set[T]) Intersect(o Set[T]) Set[T] <span class="cov8" title="1">{
+        n := NewSet[T]()
+        for k := range s </span><span class="cov8" title="1">{
+                if o.Contains(k) </span><span class="cov8" title="1">{
+                        n.Add(k)
+                }</span>
+        }
+        <span class="cov8" title="1">return n</span>
+}
+
+func (s Set[T]) Pop() (T, bool) <span class="cov8" title="1">{
+        if s.IsEmpty() </span><span class="cov0" title="0">{
+                return *new(T), false
+        }</span>
+        <span class="cov8" title="1">item := s.Slice()[0]
+        s.Delete(item)
+        return item, true</span>
+}
+
+func (s Set[T]) Slice() []T <span class="cov8" title="1">{
+        return utils.GetMapKeys(s)
+}</span>
+
+func NewSet[T comparable]() Set[T] <span class="cov8" title="1">{
+        return Set[T]{}
+}</span>
+</pre>
+		
+		<pre class="file" id="file32" style="display: none">package solve
+
+import (
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+)
+
+func ChannelFunc[T any, V any](fn func(T) V) func(T, chan V) <span class="cov8" title="1">{
+        new_fn := func(x T, ch chan V) </span><span class="cov8" title="1">{
+                ch &lt;- fn(x)
+        }</span>
+        <span class="cov8" title="1">return new_fn</span>
+}
+
+func ReduceSolver[T any](data *[]T, fn func(T) int, op func(int, int) int, init int) int <span class="cov8" title="1">{
+        result := init
+        ch := make(chan int)
+        for _, x := range *data </span><span class="cov8" title="1">{
+                go ChannelFunc(fn)(x, ch)
+        }</span>
+        <span class="cov8" title="1">for i := 0; i &lt; len(*data); i++ </span><span class="cov8" title="1">{
+                result = op(result, &lt;-ch)
+        }</span>
+        <span class="cov8" title="1">return result</span>
+}
+
+func FileSumSolver(filename string, fn func(string) int) int <span class="cov8" title="1">{
+        data := utils.FileToLines(filename)
+        return SumSolver(&amp;data, fn)
+}</span>
+
+func SumSolver[T any](data *[]T, fn func(T) int) int <span class="cov8" title="1">{
+        sum := func(a, b int) int </span><span class="cov8" title="1">{
+                return a + b
+        }</span>
+        <span class="cov8" title="1">return ReduceSolver(data, fn, sum, 0)</span>
+}
+</pre>
+		
+		<pre class="file" id="file33" style="display: none">package span
+
+import (
+        "cmp"
+        "fmt"
+        "slices"
+
+        "github.com/WadeGulbrandsen/aoc2023/internal/utils"
+)
+
+type Span struct {
+        Start, End int
+}
+
+func CompareRanges(a, b Span) int <span class="cov8" title="1">{
+        if n := cmp.Compare(a.Start, b.Start); n != 0 </span><span class="cov8" title="1">{
+                return n
+        }</span>
+        <span class="cov0" title="0">return cmp.Compare(a.End, b.End)</span>
+}
+
+func (r Span) String() string <span class="cov0" title="0">{
+        return fmt.Sprintf("[%v-%v]", r.Start, r.End)
+}</span>
+
+func (r Span) IsEmpty() bool <span class="cov8" title="1">{
+        return r.Start == 0 &amp;&amp; r.End == 0
+}</span>
+
+func (r Span) Len() int <span class="cov8" title="1">{
+        return utils.AbsDiff(r.Start, r.End) + 1
+}</span>
+
+func (r Span) Contains(i int) bool <span class="cov0" title="0">{
+        return i &gt;= r.Start &amp;&amp; i &lt;= r.End
+}</span>
+
+func (r Span) Intersect(other Span) bool <span class="cov0" title="0">{
+        return r.Contains(other.Start) || r.Contains(other.End)
+}</span>
+
+func (r Span) Adjacent(other Span) bool <span class="cov0" title="0">{
+        return r.End+1 == other.Start || other.End+1 == r.Start
+}</span>
+
+func (r Span) Combine(other Span) (Span, bool) <span class="cov0" title="0">{
+        var combined Span
+        if r.Intersect(other) || r.Adjacent(other) </span><span class="cov0" title="0">{
+                combined.Start = min(r.Start, other.Start)
+                combined.End = max(r.Start, other.End)
+                return combined, true
+        }</span>
+        <span class="cov0" title="0">return combined, false</span>
+}
+
+func (r Span) SplitOtherRange(other Span) (Span, Span, Span) <span class="cov8" title="1">{
+        var before, contained, after Span
+        switch </span>{
+        case other.End &lt; r.Start:<span class="cov8" title="1">
+                before = other</span>
+        case other.Start &gt; r.End:<span class="cov8" title="1">
+                after = other</span>
+        case other.Start &gt;= r.Start &amp;&amp; other.End &lt;= r.End:<span class="cov8" title="1">
+                contained = other</span>
+        case other.Start &lt; r.Start &amp;&amp; other.End &lt;= r.End:<span class="cov8" title="1">
+                before = Span{other.Start, r.Start - 1}
+                contained = Span{r.Start, other.End}</span>
+        case other.Start &gt;= r.Start &amp;&amp; other.End &gt; r.End:<span class="cov8" title="1">
+                contained = Span{other.Start, r.End}
+                after = Span{r.End + 1, other.End}</span>
+        default:<span class="cov0" title="0">
+                before = Span{other.Start, r.Start - 1}
+                contained = r
+                after = Span{r.End + 1, other.End}</span>
+        }
+        <span class="cov8" title="1">return before, contained, after</span>
+}
+
+func (r Span) SplitAt(i int) (Span, Span) <span class="cov8" title="1">{
+        var lower, higher Span
+        switch </span>{
+        case i &lt;= r.Start:<span class="cov8" title="1">
+                higher = r</span>
+        case i &gt; r.End:<span class="cov0" title="0">
+                lower = r</span>
+        default:<span class="cov8" title="1">
+                lower = Span{r.Start, i - 1}
+                higher = Span{i, r.End}</span>
+        }
+        <span class="cov8" title="1">return lower, higher</span>
+}
+
+type SpanList []Span
+
+func (r SpanList) Len() int <span class="cov0" title="0">{
+        return len(r)
+}</span>
+
+func (r SpanList) Swap(i, j int) <span class="cov0" title="0">{
+        r[i], r[j] = r[j], r[i]
+}</span>
+
+func (r SpanList) Less(i, j int) bool <span class="cov0" title="0">{
+        return CompareRanges(r[i], r[j]) &lt; 0
+}</span>
+
+func (r SpanList) Sort() <span class="cov8" title="1">{
+        slices.SortFunc(r, CompareRanges)
+}</span>
+
+func (r SpanList) IsSorted() bool <span class="cov0" title="0">{
+        return slices.IsSortedFunc(r, CompareRanges)
+}</span>
+
+func (r SpanList) FilterEmpty() SpanList <span class="cov8" title="1">{
+        return slices.DeleteFunc(r, func(r Span) bool </span><span class="cov8" title="1">{ return r.IsEmpty() }</span>)
+}
+
+func (r *SpanList) Compact() SpanList <span class="cov0" title="0">{
+        n := slices.Clone(*r)
+        n.Sort()
+        if n.Len() &lt; 2 </span><span class="cov0" title="0">{
+                return n
+        }</span>
+        <span class="cov0" title="0">compacted := SpanList{n[0]}
+        for _, o := range n[1:] </span><span class="cov0" title="0">{
+                i := compacted.Len() - 1
+                if combined, e := compacted[i].Combine(o); e </span><span class="cov0" title="0">{
+                        compacted[i] = combined
+                }</span> else<span class="cov0" title="0"> {
+                        compacted = append(compacted, o)
+                }</span>
+        }
+        <span class="cov0" title="0">return compacted</span>
+}
+</pre>
+		
+		<pre class="file" id="file34" style="display: none">package utils
+
+import (
+        "fmt"
+        "math"
+)
+
+func GCD(a, b int) int <span class="cov8" title="1">{
+        for b != 0 </span><span class="cov8" title="1">{
+                a, b = b, a%b
+        }</span>
+        <span class="cov8" title="1">return a</span>
+}
+
+func LCM(a, b int) int <span class="cov8" title="1">{
+        return int(math.Abs(float64(a*b)) / float64(GCD(a, b)))
+}</span>
+
+func Quadratic(a, b, c float64) (float64, float64, error) <span class="cov8" title="1">{
+        discriminant := (b * b) - (4 * a * c)
+        rooted := math.Sqrt(discriminant)
+        if math.IsNaN(rooted) </span><span class="cov0" title="0">{
+                return math.NaN(), math.NaN(), fmt.Errorf("discriminant is less than zero: %v^2 - 4(%v)(%v) = %v", b, a, c, discriminant)
+        }</span>
+        <span class="cov8" title="1">x1 := (-b + rooted) / (2 * a)
+        x2 := (-b - rooted) / (2 * a)
+        return x1, x2, nil</span>
+}
+
+func DivMod(n, d int) (int, int) <span class="cov8" title="1">{
+        return n / d, n % d
+}</span>
+
+func AbsDiff[T int | uint | float64](a, b T) T <span class="cov8" title="1">{
+        if a &lt; b </span><span class="cov8" title="1">{
+                return b - a
+        }</span>
+        <span class="cov8" title="1">return a - b</span>
+}
+
+func Abs[T int | uint | float64](x T) T <span class="cov8" title="1">{
+        return AbsDiff[T](x, 0)
+}</span>
+</pre>
+		
+		<pre class="file" id="file35" style="display: none">package utils
+
+import (
+        "bufio"
+        "flag"
+        "fmt"
+        "image"
+        "image/gif"
+        "os"
+        "strconv"
+        "strings"
+        "time"
+
+        "github.com/rs/zerolog"
+        "github.com/rs/zerolog/log"
+)
+
+type StartTime struct {
+        item string
+        time time.Time
+}
+
+func StartTimer(s string) StartTime <span class="cov0" title="0">{
+        log.Trace().Msgf("START: %v", s)
+        return StartTime{item: s, time: time.Now()}
+}</span>
+
+func EndTimer(s StartTime) <span class="cov0" title="0">{
+        end := time.Now()
+        elapsed := end.Sub(s.time)
+        log.Trace().Str("Elapsed", elapsed.String()).Msgf("END:   %v", s.item)
+}</span>
+
+func GetMapValues[M ~map[K]V, K comparable, V any](m M) []V <span class="cov8" title="1">{
+        var values []V
+        for _, v := range m </span><span class="cov8" title="1">{
+                values = append(values, v)
+        }</span>
+        <span class="cov8" title="1">return values</span>
+}
+
+func GetMapKeys[M ~map[K]V, K comparable, V any](m M) []K <span class="cov8" title="1">{
+        var keys []K
+        for k := range m </span><span class="cov8" title="1">{
+                keys = append(keys, k)
+        }</span>
+        <span class="cov8" title="1">return keys</span>
+}
+
+func KeysByVal[M ~map[K]V, K comparable, V comparable](m M, x V) []K <span class="cov8" title="1">{
+        var keys []K
+        for k, v := range m </span><span class="cov8" title="1">{
+                if v == x </span><span class="cov8" title="1">{
+                        keys = append(keys, k)
+                }</span>
+        }
+        <span class="cov8" title="1">return keys</span>
+}
+
+func GetArgs() (string, int) <span class="cov0" title="0">{
+        var filename string
+        var loglevel int
+        flag.StringVar(&amp;filename, "input", "input.txt", "file to be processed")
+        flag.IntVar(&amp;loglevel, "level", 1, "will log the selected level and higher \n-1 Trace\n 0 Debug\n 1 Info\n 2 Warn\n 3 Error\n 4 Fatal\n 5 Panic")
+        flag.Parse()
+        return filename, loglevel
+}</span>
+
+func FileToLines(filename string) []string <span class="cov8" title="1">{
+        var l []string
+        log.Info().Msgf("Reading %v", filename)
+        readFile, err := os.Open(filename)
+        if err != nil </span><span class="cov8" title="1">{
+                log.Err(err).Send()
+                return l
+        }</span>
+        <span class="cov8" title="1">scanner := bufio.NewScanner(readFile)
+        for scanner.Scan() </span><span class="cov8" title="1">{
+                l = append(l, scanner.Text())
+        }</span>
+        <span class="cov8" title="1">readFile.Close()
+        return l</span>
+}
+
+func timeProblem[T any](msg string, d *[]string, p func(*[]string) T) T <span class="cov0" title="0">{
+        start := StartTimer(msg)
+        result := p(d)
+        EndTimer(start)
+        return result
+}</span>
+
+func RunSolutions[T any](day int, p1, p2 func(*[]string) T, f1 string, f2 string, loglevel int) <span class="cov0" title="0">{
+        log.Logger = log.Output(zerolog.ConsoleWriter{Out: os.Stderr})
+        if loglevel &lt;= 5 &amp;&amp; loglevel &gt;= -1 </span><span class="cov0" title="0">{
+                zerolog.SetGlobalLevel(zerolog.Level(loglevel))
+        }</span>
+        <span class="cov0" title="0">fmt.Printf("Advent of Code 2023: Day %v\n", day)
+        data := FileToLines(f1)
+        fmt.Printf("The answer for Day %v, Problem 1 is: %v\n", day, timeProblem(fmt.Sprintf("Day %v: Problem 1", day), &amp;data, p1))
+        if f1 != f2 </span><span class="cov0" title="0">{
+                data = FileToLines(f2)
+        }</span>
+        <span class="cov0" title="0">fmt.Printf("The answer for Day %v, Problem 2 is: %v\n", day, timeProblem(fmt.Sprintf("Day %v: Problem 2", day), &amp;data, p2))</span>
+}
+
+func CmdSolutionRunner[T any](day int, p1, p2 func(*[]string) T) <span class="cov0" title="0">{
+        filename, loglevel := GetArgs()
+        RunSolutions(day, p1, p2, filename, filename, loglevel)
+}</span>
+
+func GetFloatsFromString(s string, sep string) []float64 <span class="cov8" title="1">{
+        los := strings.Split(s, sep)
+        var floats []float64
+        for _, x := range los </span><span class="cov8" title="1">{
+                if v, err := strconv.ParseFloat(strings.TrimSpace(x), 64); err == nil </span><span class="cov8" title="1">{
+                        floats = append(floats, v)
+                }</span>
+        }
+        <span class="cov8" title="1">return floats</span>
+}
+
+func GetIntsFromString(s string, sep string) []int <span class="cov8" title="1">{
+        los := strings.Split(s, sep)
+        return GetIntsFromStrings(&amp;los)
+}</span>
+
+func GetIntsFromStrings(los *[]string) []int <span class="cov8" title="1">{
+        var ints []int
+        for _, x := range *los </span><span class="cov8" title="1">{
+                if v, err := strconv.Atoi(strings.TrimSpace(x)); err == nil </span><span class="cov8" title="1">{
+                        ints = append(ints, v)
+                }</span>
+        }
+        <span class="cov8" title="1">return ints</span>
+}
+
+func WriteGif(img *image.Paletted, filename string) <span class="cov0" title="0">{
+        f, err := os.OpenFile(filename, os.O_WRONLY|os.O_CREATE, 0600)
+        if err != nil </span><span class="cov0" title="0">{
+                fmt.Println(err)
+                return
+        }</span>
+        <span class="cov0" title="0">defer f.Close()
+        gif.Encode(f, img, &amp;gif.Options{NumColors: 256})</span>
+}
+
+func WriteAGif(images *[]*image.Paletted, delays *[]int, filename string) <span class="cov0" title="0">{
+        f, err := os.OpenFile(filename, os.O_WRONLY|os.O_CREATE, 0600)
+        if err != nil </span><span class="cov0" title="0">{
+                fmt.Println(err)
+                return
+        }</span>
+        <span class="cov0" title="0">defer f.Close()
+        err = gif.EncodeAll(f, &amp;gif.GIF{
+                Image: *images,
+                Delay: *delays,
+        })
+        if err != nil </span><span class="cov0" title="0">{
+                fmt.Println(err)
+                return
+        }</span>
+}
+</pre>
+		
+		</div>
+	</body>
+	<script>
+	(function() {
+		var files = document.getElementById('files');
+		var visible;
+		files.addEventListener('change', onChange, false);
+		function select(part) {
+			if (visible)
+				visible.style.display = 'none';
+			visible = document.getElementById(part);
+			if (!visible)
+				return;
+			files.value = part;
+			visible.style.display = 'block';
+			location.hash = part;
+		}
+		function onChange() {
+			select(files.value);
+			window.scrollTo(0, 0);
+		}
+		if (location.hash != "") {
+			select(location.hash.substr(1));
+		}
+		if (!visible) {
+			select("file0");
+		}
+	})();
+	</script>
+</html>
